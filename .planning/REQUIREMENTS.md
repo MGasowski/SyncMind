@@ -20,12 +20,12 @@ Requirements for hackathon submission. Each maps to roadmap phases.
 
 ### Inspection Workflow
 
-- [ ] **INSP-01**: User can walk through a step-by-step checklist guided by the selected template
-- [ ] **INSP-02**: User can mark each item as pass/fail/needs-attention/N/A
-- [ ] **INSP-03**: User can add text notes to any checklist item
-- [ ] **INSP-04**: User can capture and attach photos to checklist items
-- [ ] **INSP-05**: User can set severity rating (low/medium/high/critical) on flagged items
-- [ ] **INSP-06**: User can see inspection progress (items completed vs total)
+- [x] **INSP-01**: User can walk through a step-by-step checklist guided by the selected template
+- [x] **INSP-02**: User can mark each item as pass/fail/needs-attention/N/A
+- [x] **INSP-03**: User can add text notes to any checklist item
+- [x] **INSP-04**: User can capture and attach photos to checklist items
+- [x] **INSP-05**: User can set severity rating (low/medium/high/critical) on flagged items
+- [x] **INSP-06**: User can see inspection progress (items completed vs total)
 
 ### AI Features
 
@@ -88,12 +88,12 @@ Which phases cover which requirements. Updated during roadmap creation.
 | AUTH-03 | Phase 2 | Complete |
 | TMPL-01 | Phase 4 | Complete |
 | TMPL-02 | Phase 4 | Complete |
-| INSP-01 | Phase 4 | Pending |
-| INSP-02 | Phase 4 | Pending |
-| INSP-03 | Phase 4 | Pending |
-| INSP-04 | Phase 4 | Pending |
-| INSP-05 | Phase 4 | Pending |
-| INSP-06 | Phase 4 | Pending |
+| INSP-01 | Phase 4 | Complete |
+| INSP-02 | Phase 4 | Complete |
+| INSP-03 | Phase 4 | Complete |
+| INSP-04 | Phase 4 | Complete |
+| INSP-05 | Phase 4 | Complete |
+| INSP-06 | Phase 4 | Complete |
 | AI-01 | Phase 5 | Pending |
 | AI-02 | Phase 5 | Pending |
 | AI-03 | Phase 5 | Pending |
