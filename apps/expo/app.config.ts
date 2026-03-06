@@ -46,6 +46,13 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     "expo-secure-store",
     "expo-web-browser",
     [
+      "expo-image-picker",
+      {
+        cameraPermission:
+          "SyncMind needs camera access to capture inspection photos.",
+      },
+    ],
+    [
       "expo-splash-screen",
       {
         backgroundColor: "#E4E4E7",
