@@ -13,6 +13,8 @@
     "with-env": "dotenv -e ../../.env --"
   },
   "dependencies": {
+    "@powersync/react": "^1.9.0",
+    "@powersync/web": "catalog:",
     "@syncmind/ai": "workspace:*",
     "@syncmind/auth": "workspace:*",
     "@syncmind/schema": "workspace:*",

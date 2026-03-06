@@ -9,6 +9,9 @@ catalogs:
     '@eslint/js':
       specifier: ^9.38.0
       version: 9.38.0
+    '@powersync/web':
+      specifier: ^1.11.0
+      version: 1.35.0
     '@supabase/supabase-js':
       specifier: ^2.49.1
       version: 2.98.0
@@ -213,6 +216,12 @@ importers:
 
   apps/tanstack-start:
     dependencies:
+      '@powersync/react':
+        specifier: ^1.9.0
+        version: 1.9.0(@powersync/common@1.48.0)(react@19.1.4)
+      '@powersync/web':
+        specifier: 'catalog:'
+        version: 1.35.0(@journeyapps/wa-sqlite@1.5.0)(@powersync/common@1.48.0)
       '@syncmind/ai':
         specifier: workspace:*
         version: link:../../packages/ai
@@ -1441,6 +1450,9 @@ packages:
       react: '*'
       react-native: '*'
 
+  '@journeyapps/wa-sqlite@1.5.0':
+    resolution: {integrity: sha512-oASXW/9Ktbhn6kJjxCJzRKxNnlOyj7GKBLF/59dkz1kbOLw7kAXBTwWTUvqfT97OEshtrK/J8bJUYbpggdCZ9Q==}
+
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
 
@@ -1618,6 +1630,13 @@ packages:
     peerDependencies:
       '@powersync/common': ^1.47.0
       react: '*'
+
+  '@powersync/web@1.35.0':
+    resolution: {integrity: sha512-ks2XrtHzENMBEUBkgtzpXdZGDOeN8s9N/bQj21Ty1eMRo1tbGZYSMmTb0F2GCuTCIVKaWq2O11o3TX4fw2lc9g==}
+    hasBin: true
+    peerDependencies:
+      '@journeyapps/wa-sqlite': ^1.5.0
+      '@powersync/common': ^1.48.0
 
   '@prettier/plugin-oxc@0.0.4':
     resolution: {integrity: sha512-UGXe+g/rSRbglL0FOJiar+a+nUrst7KaFmsg05wYbKiInGWP6eAj/f8A2Uobgo5KxEtb2X10zeflNH6RK2xeIQ==}
@@ -2894,6 +2913,10 @@ packages:
   bser@2.1.1:
     resolution: {integrity: sha512-gQxTNE/GAfIIrmHLUE3oJyp5FO6HRBfhjnw4/wMmA63ZGDJnWBmgY/lyQBpnDUkGmAhbSe39tx2d/iTOAfglwQ==}
 
+  bson@6.10.4:
+    resolution: {integrity: sha512-WIsKqkSC0ABoBJuT1LEX+2HEvNmNKKgnTAyd0fL8qzK4SH2i9NXg+t08YtdZp/V9IZ33cxe3iV4yM0qg8lMQng==}
+    engines: {node: '>=16.20.1'}
+
   buffer-from@1.1.2:
     resolution: {integrity: sha512-E+XQCRwSbaaiChtv6k6Dwgc+bx+Bs6vuKJHHl5kox/BaKbhiXzqQOwK4cO22yElGp2OCmjwVhT3HmxgyPGnJfQ==}
 
@@ -3046,6 +3069,9 @@ packages:
 
   colorjs.io@0.6.0-alpha.1:
     resolution: {integrity: sha512-c/h/8uAmPydQcriRdX8UTAFHj6SpSHFHBA8LvMikvYWAVApPTwg/pyOXNsGmaCBd6L/EeDlRHSNhTtnIFp/qsg==}
+
+  comlink@4.4.2:
+    resolution: {integrity: sha512-OxGdvBmJuNKSCMO4NTl1L47VRp6xn2wG4F/2hYzB6tiCb709otOxtEYCSvK80PtjODfXXZu8ds+Nw5kVCjqd2g==}
 
   commander@10.0.1:
     resolution: {integrity: sha512-y4Mg2tXshplEbSGzx7amzPwKKOCGuoSRP/CjEdwwk0FOGlUbq6lKuoyDZTNZkmxHdJtp54hdfY/JUrdL7Xfdug==}
@@ -7701,6 +7727,8 @@ snapshots:
       react: 19.1.4
       react-native: 0.81.5(@babel/core@7.28.5)(@types/react@19.1.12)(bufferutil@4.0.8)(react@19.1.4)
 
+  '@journeyapps/wa-sqlite@1.5.0': {}
+
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
       '@jridgewell/sourcemap-codec': 1.5.5
@@ -7848,6 +7876,15 @@ snapshots:
     dependencies:
       '@powersync/common': 1.48.0
       react: 19.1.4
+
+  '@powersync/web@1.35.0(@journeyapps/wa-sqlite@1.5.0)(@powersync/common@1.48.0)':
+    dependencies:
+      '@journeyapps/wa-sqlite': 1.5.0
+      '@powersync/common': 1.48.0
+      async-mutex: 0.5.0
+      bson: 6.10.4
+      comlink: 4.4.2
+      commander: 12.1.0
 
   '@prettier/plugin-oxc@0.0.4':
     dependencies:
@@ -9430,6 +9467,8 @@ snapshots:
     dependencies:
       node-int64: 0.4.0
 
+  bson@6.10.4: {}
+
   buffer-from@1.1.2: {}
 
   buffer@5.7.1:
@@ -9625,6 +9664,8 @@ snapshots:
       color-string: 1.9.1
 
   colorjs.io@0.6.0-alpha.1: {}
+
+  comlink@4.4.2: {}
 
   commander@10.0.1: {}
 
