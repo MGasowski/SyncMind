@@ -81,12 +81,11 @@ Plans:
   3. User walks through checklist items one by one, marking each as pass/fail/needs-attention/N/A
   4. User can add text notes and attach photos (via device camera) to any checklist item
   5. User can set severity (low/medium/high/critical) on flagged items and see overall progress (completed vs total)
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 04-01: TBD
-- [ ] 04-02: TBD
-- [ ] 04-03: TBD
+- [ ] 04-01-PLAN.md -- Install deps, configure camera, seed templates, build template list and new inspection screens
+- [ ] 04-02-PLAN.md -- Build checklist walkthrough with findings capture, severity, notes, photos, and progress
 
 ### Phase 5: AI Copilot
 **Goal**: AI actively assists inspectors by suggesting findings, flagging issues, and generating complete inspection reports via shared Mastra agent config
@@ -129,6 +128,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | 1. Foundation | 2/2 | Complete   | 2026-03-06 |
 | 2. Authentication | 2/2 | Complete   | 2026-03-06 |
 | 3. Sync Infrastructure | 2/2 | Complete   | 2026-03-06 |
-| 4. Inspection Workflow | 0/3 | Not started | - |
+| 4. Inspection Workflow | 0/2 | Not started | - |
 | 5. AI Copilot | 0/3 | Not started | - |
 | 6. Team Dashboard | 0/2 | Not started | - |
