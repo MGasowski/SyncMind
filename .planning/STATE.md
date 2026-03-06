@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 02-01 (Auth package and mobile auth)
-last_updated: "2026-03-06T20:16:44.441Z"
-last_activity: 2026-03-06 -- Completed 02-01 (Auth package and mobile auth)
+stopped_at: Completed 02-02 (Web auth and logout)
+last_updated: "2026-03-06T20:21:00.000Z"
+last_activity: 2026-03-06 -- Completed 02-02 (Web auth and logout)
 progress:
   total_phases: 6
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 4
-  completed_plans: 3
-  percent: 33
+  completed_plans: 4
+  percent: 42
 ---
 
 # Project State
@@ -21,21 +21,21 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-06)
 
 **Core value:** Field inspectors can complete full AI-assisted inspections without internet connectivity, and all data syncs automatically when they reconnect.
-**Current focus:** Phase 2 Authentication in progress -- mobile auth complete, web auth next
+**Current focus:** Phase 2 Authentication complete -- both mobile and web auth fully implemented
 
 ## Current Position
 
-Phase: 2 of 6 (Authentication)
-Plan: 1 of 2 complete
-Status: In Progress
-Last activity: 2026-03-06 -- Completed 02-01 (Auth package and mobile auth)
+Phase: 2 of 6 (Authentication) -- COMPLETE
+Plan: 2 of 2 complete
+Status: Phase Complete
+Last activity: 2026-03-06 -- Completed 02-02 (Web auth and logout)
 
-Progress: [███░░░░░░░] 33%
+Progress: [████░░░░░░] 42%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 5
+- Total plans completed: 6
 - Average duration: 3min
 - Total execution time: 0.21 hours
 
@@ -44,16 +44,17 @@ Progress: [███░░░░░░░] 33%
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-foundation | 3 | 9min | 3min |
-| 02-authentication | 2 | 4min | 2min |
+| 02-authentication | 2 | 9min | 4.5min |
 
 **Recent Trend:**
-- Last plan: 01-01 (9min)
-- Trend: Starting fresh
+- Last plan: 02-02 (3min)
+- Trend: Consistent
 
 *Updated after each plan completion*
 | Phase 01-foundation P01 | 9min | 2 tasks | 108 files |
 | Phase 01-foundation P02 | 7min | 2 tasks | 19 files |
 | Phase 02-authentication P01 | 6min | 2 tasks | 14 files |
+| Phase 02-authentication P02 | 3min | 2 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -99,6 +100,9 @@ Recent decisions affecting current work:
 - [Phase 01-02]: Removed nitro import from vite.config.ts (not required by TanStack Start 1.135.2)
 - [Phase 02-authentication]: Used NonNullable<> to extract storage type from optional SupabaseClientOptions auth config
 - [Phase 02-authentication]: Added @supabase/supabase-js as direct expo dependency for Session type import
+- [Phase 02-02]: Updated routeTree.gen.ts manually (TanStack Router plugin generates at dev/build time)
+- [Phase 02-02]: Root / route always redirects based on session state (no direct content rendering)
+- [Phase 02-02]: Web logout navigates explicitly to /login (no onAuthStateChange listener needed for web)
 
 ### Pending Todos
 
@@ -117,6 +121,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-06T20:14:42Z
-Stopped at: Completed 02-01 (Auth package and mobile auth)
-Resume file: .planning/phases/02-authentication/02-01-SUMMARY.md
+Last session: 2026-03-06T20:21:00Z
+Stopped at: Completed 02-02 (Web auth and logout) -- Phase 02 complete
+Resume file: .planning/phases/02-authentication/02-02-SUMMARY.md
