@@ -4,8 +4,6 @@ import { StatusBar } from "expo-status-bar";
 
 import "../styles.css";
 
-// This is the main layout of the app
-// It wraps your pages with the providers they need
 export default function RootLayout() {
   const colorScheme = useColorScheme();
   return (
@@ -13,10 +11,11 @@ export default function RootLayout() {
       <Stack
         screenOptions={{
           headerStyle: {
-            backgroundColor: "#c03484",
+            backgroundColor: "#0f766e", // teal-700
           },
+          headerTintColor: "#ffffff",
           contentStyle: {
-            backgroundColor: colorScheme == "dark" ? "#09090B" : "#FFFFFF",
+            backgroundColor: colorScheme === "dark" ? "#09090B" : "#FFFFFF",
           },
         }}
       />
