@@ -13,10 +13,10 @@
     "with-env": "dotenv -e ../../.env --"
   },
   "dependencies": {
+    "@syncmind/ai": "workspace:*",
     "@syncmind/auth": "workspace:*",
     "@syncmind/schema": "workspace:*",
     "@syncmind/types": "workspace:*",
-    "@syncmind/ai": "workspace:*",
     "@tanstack/react-form": "catalog:",
     "@tanstack/react-query": "catalog:",
     "@tanstack/react-router": "^1.135.2",
