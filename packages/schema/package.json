@@ -15,6 +15,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@powersync/common": "^1.48.0",
     "drizzle-orm": "^0.44.0"
   },
   "devDependencies": {
