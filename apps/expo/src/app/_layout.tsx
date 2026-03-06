@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { Slot, useRouter, useSegments } from "expo-router";
 import type { Session } from "@supabase/supabase-js";
+import { PowerSyncContext } from "@powersync/react-native";
 
 import "../styles.css";
 
 import { supabase } from "../utils/supabase";
+import { powerSync, setupPowerSync } from "../utils/powersync";
 
 export default function RootLayout() {
   const [session, setSession] = useState<Session | null>(null);
@@ -22,6 +24,17 @@ export default function RootLayout() {
     return () => subscription.unsubscribe();
   }, []);
 
+  // Connect/disconnect PowerSync based on auth state
+  useEffect(() => {
+    if (!initialized) return;
+
+    if (session) {
+      void setupPowerSync();
+    } else {
+      void powerSync.disconnect();
+    }
+  }, [session, initialized]);
+
   useEffect(() => {
     if (!initialized) return;
     const inAuthGroup = (segments[0] as string) === "(auth)";
@@ -34,5 +47,9 @@ export default function RootLayout() {
 
   if (!initialized) return null;
 
-  return <Slot />;
+  return (
+    <PowerSyncContext.Provider value={powerSync}>
+      <Slot />
+    </PowerSyncContext.Provider>
+  );
 }
