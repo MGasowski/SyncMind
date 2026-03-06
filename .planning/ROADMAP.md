@@ -12,7 +12,7 @@ SyncMind delivers an offline-capable AI copilot for building inspectors as a mon
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation** - Clean monorepo with @syncmind packages, inspection schema, and both apps running
+- [x] **Phase 1: Foundation** - Clean monorepo with @syncmind packages, inspection schema, and both apps running (completed 2026-03-06)
 - [x] **Phase 2: Authentication** - Users can create accounts and manage sessions in both mobile and web apps via shared Supabase Auth (completed 2026-03-06)
 - [ ] **Phase 3: Sync Infrastructure** - Offline-first data layer with PowerSync Sync Streams working across both apps with shared schema and conflict resolution
 - [ ] **Phase 4: Inspection Workflow** - Mobile app: inspectors walk through template-driven checklists capturing findings and photos offline
@@ -127,7 +127,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/2 | In Progress | - |
+| 1. Foundation | 2/2 | Complete   | 2026-03-06 |
 | 2. Authentication | 2/2 | Complete   | 2026-03-06 |
 | 3. Sync Infrastructure | 0/3 | Not started | - |
 | 4. Inspection Workflow | 0/3 | Not started | - |
