@@ -15,8 +15,8 @@ Requirements for hackathon submission. Each maps to roadmap phases.
 
 ### Inspection Templates
 
-- [ ] **TMPL-01**: User can view available pre-built inspection templates (building safety, fire safety, electrical)
-- [ ] **TMPL-02**: User can start a new inspection by selecting a template and entering property details
+- [x] **TMPL-01**: User can view available pre-built inspection templates (building safety, fire safety, electrical)
+- [x] **TMPL-02**: User can start a new inspection by selecting a template and entering property details
 
 ### Inspection Workflow
 
@@ -86,8 +86,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | AUTH-01 | Phase 2 | Complete |
 | AUTH-02 | Phase 2 | Complete |
 | AUTH-03 | Phase 2 | Complete |
-| TMPL-01 | Phase 4 | Pending |
-| TMPL-02 | Phase 4 | Pending |
+| TMPL-01 | Phase 4 | Complete |
+| TMPL-02 | Phase 4 | Complete |
 | INSP-01 | Phase 4 | Pending |
 | INSP-02 | Phase 4 | Pending |
 | INSP-03 | Phase 4 | Pending |
