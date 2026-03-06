@@ -1,5 +1,5 @@
 {
-  "name": "@acme/tsconfig",
+  "name": "@syncmind/tsconfig",
   "private": true,
   "files": [
     "*.json"

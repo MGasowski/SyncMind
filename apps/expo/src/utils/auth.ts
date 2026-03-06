@@ -1,16 +1,2 @@
-import * as SecureStore from "expo-secure-store";
-import { expoClient } from "@better-auth/expo/client";
-import { createAuthClient } from "better-auth/react";
-
-import { getBaseUrl } from "./base-url";
-
-export const authClient = createAuthClient({
-  baseURL: getBaseUrl(),
-  plugins: [
-    expoClient({
-      scheme: "expo",
-      storagePrefix: "expo",
-      storage: SecureStore,
-    }),
-  ],
-});
+// Auth client placeholder - will be implemented with Supabase in Phase 2
+export const AUTH_PLACEHOLDER = true;
