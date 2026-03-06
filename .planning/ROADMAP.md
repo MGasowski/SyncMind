@@ -65,12 +65,11 @@ Plans:
   4. Both apps display current sync status (synced, syncing, or offline) accurately
   5. Changes made offline queue up and reconcile automatically on reconnect without user action
   6. When two users edit the same record, conflicts resolve without errors or data loss
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 03-01: TBD
-- [ ] 03-02: TBD
-- [ ] 03-03: TBD
+- [ ] 03-01-PLAN.md -- Install PowerSync SDK, replace schema stubs with real types, create mobile PowerSync database + Supabase connector
+- [ ] 03-02-PLAN.md -- Wire PowerSync into web dashboard, add sync status badges to both apps
 
 ### Phase 4: Inspection Workflow
 **Goal**: On the mobile app, inspectors can select a template, walk through a guided checklist, and capture detailed findings including photos -- all working offline
@@ -129,7 +128,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete   | 2026-03-06 |
 | 2. Authentication | 2/2 | Complete   | 2026-03-06 |
-| 3. Sync Infrastructure | 0/3 | Not started | - |
+| 3. Sync Infrastructure | 0/2 | Not started | - |
 | 4. Inspection Workflow | 0/3 | Not started | - |
 | 5. AI Copilot | 0/3 | Not started | - |
 | 6. Team Dashboard | 0/2 | Not started | - |
