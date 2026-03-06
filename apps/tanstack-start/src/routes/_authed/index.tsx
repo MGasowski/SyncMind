@@ -1,5 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 
+import SyncStatusBadge from "~/components/SyncStatusBadge";
 import { supabase } from "~/utils/supabase";
 
 export const Route = createFileRoute("/_authed/")({
@@ -16,7 +17,8 @@ function DashboardPage() {
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center px-6">
-      <div className="absolute right-6 top-6">
+      <div className="absolute right-6 top-6 flex items-center gap-3">
+        <SyncStatusBadge />
         <button
           onClick={handleLogout}
           className="rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800"
