@@ -1,1 +1,3 @@
-export const AUTH_VERSION = 1;
+export { createSupabaseClient } from "./client";
+export { createAuthHelpers } from "./helpers";
+export type { AuthUser, AuthState } from "./types";
