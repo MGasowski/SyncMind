@@ -1,1 +1,1 @@
-export const AI_VERSION = 1;
+export { inspectionAgentConfig } from "./agent.js";
