@@ -1,0 +1,114 @@
+---
+gsd_state_version: 1.0
+milestone: v1.0
+milestone_name: milestone
+status: in-progress
+stopped_at: Completed 01-01 (Monorepo cleanup)
+last_updated: "2026-03-06T19:39:36Z"
+last_activity: 2026-03-06 -- Completed 01-01 (Monorepo cleanup)
+progress:
+  total_phases: 6
+  completed_phases: 0
+  total_plans: 2
+  completed_plans: 1
+  percent: 50
+---
+
+# Project State
+
+## Project Reference
+
+See: .planning/PROJECT.md (updated 2026-03-06)
+
+**Core value:** Field inspectors can complete full AI-assisted inspections without internet connectivity, and all data syncs automatically when they reconnect.
+**Current focus:** Phase 1 Foundation -- monorepo cleanup complete, next is schema/types
+
+## Current Position
+
+Phase: 1 of 6 (Foundation)
+Plan: 1 of 2 complete
+Status: In Progress
+Last activity: 2026-03-06 -- Completed 01-01 (Monorepo cleanup)
+
+Progress: [█████-----] 50%
+
+## Performance Metrics
+
+**Velocity:**
+- Total plans completed: 5
+- Average duration: 3min
+- Total execution time: 0.21 hours
+
+**By Phase:**
+
+| Phase | Plans | Total | Avg/Plan |
+|-------|-------|-------|----------|
+| 01-foundation | 3 | 9min | 3min |
+| 02-authentication | 2 | 4min | 2min |
+
+**Recent Trend:**
+- Last plan: 01-01 (9min)
+- Trend: Starting fresh
+
+*Updated after each plan completion*
+| Phase 01-foundation P01 | 9min | 2 tasks | 108 files |
+
+## Accumulated Context
+
+### Decisions
+
+Decisions are logged in PROJECT.md Key Decisions table.
+Recent decisions affecting current work:
+
+- quick-1: TanStack Start v1.166 uses vite.config.ts with tanstackStart() plugin (not app.config.ts/vinxi)
+- quick-1: Vite 7 required as peer dep of @tanstack/react-start v1.166.2
+- quick-1: Shared packages use src/index.ts as main/types for workspace source resolution
+- quick-1: Phase 2 auth scaffolding removed (will need re-adding on clean foundation)
+- 01-02: Used tanstackStart() from @tanstack/react-start/plugin/vite (not deprecated TanStackStartVite)
+- 01-02: Used getRouter() factory function per TanStack Start v1.166 convention
+- 01-02: Used @tanstack/router-plugin (not @tanstack/react-router-plugin which does not exist)
+- 01-02: Root route uses simple Outlet wrapper without Meta/Scripts (removed in TanStack Start v1)
+- quick-2: React must be ^19.2.0 across all apps to avoid dual-React SSR crashes with TanStack
+- quick-2: Web __root.tsx must render full HTML document (<html><head><body>) for TanStack Start SSR
+- quick-2: Kept node-linker=hoisted in .npmrc (required for Expo)
+- 01-01: Used column.text for JSONB fields in PowerSync schema (client stores non-integer data as text)
+- 01-01: Added ON DELETE CASCADE to child table foreign keys for data integrity
+- 01-01: Added database indexes on commonly queried foreign key columns
+- 01-01: Used TIMESTAMPTZ for timezone-aware timestamps in SQL migration
+- Roadmap: 6 phases derived from 24 requirements across 6 categories
+- Roadmap: Phase 1 has no direct requirements -- it is pure scaffolding enabling all other phases
+- Architecture: Monorepo with React Native (Expo) mobile app + TanStack Start web dashboard
+- Architecture: Shared packages for data models, PowerSync schema, types, Mastra agent config
+- Architecture: Mobile app owns inspection workflow (Phase 4), web app owns team dashboard (Phase 6)
+- Architecture: Both apps share auth (Phase 2) and sync layer (Phase 3)
+- [Phase 01-03]: PowerSync sync streams use auto_subscribe for all tables
+- [Phase 02-01]: Used AsyncStorage for Supabase session persistence on React Native
+- [Phase 02-01]: Root layout uses Slot + Redirect pattern for auth gating (not Stack)
+- [Phase 02-01]: Expo-router route groups: (auth) for public screens, (app) for protected screens
+- [Phase 02-authentication]: Web auth helpers mirror mobile API exactly for consistency
+- [Phase 02-authentication]: Route protection via root layout useEffect + useRouterState (not beforeLoad)
+- [Phase 02-authentication]: onAuthStateChange returns { unsubscribe } object for clearer cleanup
+- [Phase 01-01]: Stripped all better-auth, tRPC, drizzle deps from auth package (rebuild with Supabase in Phase 2)
+- [Phase 01-01]: Stubbed auth/schema packages with placeholder exports
+- [Phase 01-01]: Removed @t3-oss/env-core from tanstack-start
+
+### Pending Todos
+
+None yet.
+
+### Blockers/Concerns
+
+None yet.
+
+### Quick Tasks Completed
+
+| # | Description | Date | Commit | Status | Directory |
+|---|-------------|------|--------|--------|-----------|
+| 1 | Replace broken Phase 1 foundation with clean turborepo boilerplate template for mobile and web apps | 2026-03-06 | e021a95 | Verified | [1-replace-broken-phase-1-foundation-with-c](./quick/1-replace-broken-phase-1-foundation-with-c/) |
+| 2 | Replace broken Phase 1 foundation with create-t3-turbo boilerplate for mobile and web apps | 2026-03-06 | 9fdfe39 | Gaps | [2-replace-broken-phase-1-foundation-with-c](./quick/2-replace-broken-phase-1-foundation-with-c/) |
+
+## Session Continuity
+
+Last session: 2026-03-06T19:39:36Z
+Stopped at: Completed 01-01 (Monorepo cleanup)
+Resume file: .planning/phases/01-foundation/01-01-SUMMARY.md
