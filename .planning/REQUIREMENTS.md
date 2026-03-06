@@ -38,7 +38,7 @@ Requirements for hackathon submission. Each maps to roadmap phases.
 
 - [x] **SYNC-01**: All inspection data is stored in local SQLite and works fully offline
 - [x] **SYNC-02**: Data syncs bidirectionally via PowerSync Sync Streams when online
-- [ ] **SYNC-03**: UI shows current sync status (synced/syncing/offline)
+- [x] **SYNC-03**: UI shows current sync status (synced/syncing/offline)
 - [x] **SYNC-04**: Offline changes queue and reconcile automatically on reconnect
 - [x] **SYNC-05**: Conflicts are resolved gracefully (last-write-wins or merge)
 
@@ -100,7 +100,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | AI-04 | Phase 5 | Pending |
 | SYNC-01 | Phase 3 | Complete |
 | SYNC-02 | Phase 3 | Complete |
-| SYNC-03 | Phase 3 | Pending |
+| SYNC-03 | Phase 3 | Complete |
 | SYNC-04 | Phase 3 | Complete |
 | SYNC-05 | Phase 3 | Complete |
 | DASH-01 | Phase 6 | Pending |
