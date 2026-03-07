@@ -21,35 +21,39 @@ export default function LoginScreen() {
   }
 
   return (
-    <View className="flex-1 justify-center px-6">
-      <Text className="mb-8 text-center text-3xl font-bold">Sign In</Text>
-      <TextInput
-        placeholder="Email"
-        value={email}
-        onChangeText={setEmail}
-        autoCapitalize="none"
-        keyboardType="email-address"
-        className="mb-4 rounded-lg border border-gray-300 px-4 py-3"
-      />
-      <TextInput
-        placeholder="Password"
-        value={password}
-        onChangeText={setPassword}
-        secureTextEntry
-        className="mb-6 rounded-lg border border-gray-300 px-4 py-3"
-      />
-      <TouchableOpacity
-        onPress={handleLogin}
-        disabled={loading}
-        className="rounded-lg bg-teal-700 py-3"
-      >
-        <Text className="text-center font-semibold text-white">
-          {loading ? "Signing in..." : "Sign In"}
-        </Text>
-      </TouchableOpacity>
-      <Link href="/(auth)/signup" className="mt-4 text-center text-teal-700">
-        Don't have an account? Sign up
-      </Link>
+    <View className="flex-1 justify-center px-6 bg-background">
+      <View className="bg-card rounded-xl p-6 shadow-sm">
+        <Text className="mb-8 text-center text-3xl font-bold text-foreground">Sign In</Text>
+        <TextInput
+          placeholder="Email"
+          value={email}
+          onChangeText={setEmail}
+          autoCapitalize="none"
+          keyboardType="email-address"
+          className="mb-4 rounded-lg border border-border bg-input px-4 py-3 text-foreground"
+          placeholderTextColor="oklch(0.52 0.015 55)"
+        />
+        <TextInput
+          placeholder="Password"
+          value={password}
+          onChangeText={setPassword}
+          secureTextEntry
+          className="mb-6 rounded-lg border border-border bg-input px-4 py-3 text-foreground"
+          placeholderTextColor="oklch(0.52 0.015 55)"
+        />
+        <TouchableOpacity
+          onPress={handleLogin}
+          disabled={loading}
+          className="rounded-lg bg-primary py-3.5"
+        >
+          <Text className="text-center font-semibold text-primary-foreground">
+            {loading ? "Signing in..." : "Sign In"}
+          </Text>
+        </TouchableOpacity>
+        <Link href="/(auth)/signup" className="mt-4 text-center text-primary">
+          Don't have an account? Sign up
+        </Link>
+      </View>
     </View>
   );
 }

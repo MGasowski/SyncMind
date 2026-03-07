@@ -25,37 +25,41 @@ export default function SignupScreen() {
   }
 
   return (
-    <View className="flex-1 justify-center px-6">
-      <Text className="mb-8 text-center text-3xl font-bold">
-        Create Account
-      </Text>
-      <TextInput
-        placeholder="Email"
-        value={email}
-        onChangeText={setEmail}
-        autoCapitalize="none"
-        keyboardType="email-address"
-        className="mb-4 rounded-lg border border-gray-300 px-4 py-3"
-      />
-      <TextInput
-        placeholder="Password"
-        value={password}
-        onChangeText={setPassword}
-        secureTextEntry
-        className="mb-6 rounded-lg border border-gray-300 px-4 py-3"
-      />
-      <TouchableOpacity
-        onPress={handleSignup}
-        disabled={loading}
-        className="rounded-lg bg-teal-700 py-3"
-      >
-        <Text className="text-center font-semibold text-white">
-          {loading ? "Creating account..." : "Create Account"}
+    <View className="flex-1 justify-center px-6 bg-background">
+      <View className="bg-card rounded-xl p-6 shadow-sm">
+        <Text className="mb-8 text-center text-3xl font-bold text-foreground">
+          Create Account
         </Text>
-      </TouchableOpacity>
-      <Link href="/(auth)/login" className="mt-4 text-center text-teal-700">
-        Already have an account? Sign in
-      </Link>
+        <TextInput
+          placeholder="Email"
+          value={email}
+          onChangeText={setEmail}
+          autoCapitalize="none"
+          keyboardType="email-address"
+          className="mb-4 rounded-lg border border-border bg-input px-4 py-3 text-foreground"
+          placeholderTextColor="oklch(0.52 0.015 55)"
+        />
+        <TextInput
+          placeholder="Password"
+          value={password}
+          onChangeText={setPassword}
+          secureTextEntry
+          className="mb-6 rounded-lg border border-border bg-input px-4 py-3 text-foreground"
+          placeholderTextColor="oklch(0.52 0.015 55)"
+        />
+        <TouchableOpacity
+          onPress={handleSignup}
+          disabled={loading}
+          className="rounded-lg bg-primary py-3.5"
+        >
+          <Text className="text-center font-semibold text-primary-foreground">
+            {loading ? "Creating account..." : "Create Account"}
+          </Text>
+        </TouchableOpacity>
+        <Link href="/(auth)/login" className="mt-4 text-center text-primary">
+          Already have an account? Sign in
+        </Link>
+      </View>
     </View>
   );
 }

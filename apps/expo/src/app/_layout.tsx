@@ -7,6 +7,7 @@ import "../styles.css";
 
 import { supabase } from "../utils/supabase";
 import { powerSync, setupPowerSync } from "../utils/powersync";
+import { ThemeProvider } from "../utils/theme";
 
 export default function RootLayout() {
   const [session, setSession] = useState<Session | null>(null);
@@ -48,8 +49,10 @@ export default function RootLayout() {
   if (!initialized) return null;
 
   return (
-    <PowerSyncContext.Provider value={powerSync}>
-      <Slot />
-    </PowerSyncContext.Provider>
+    <ThemeProvider>
+      <PowerSyncContext.Provider value={powerSync}>
+        <Slot />
+      </PowerSyncContext.Provider>
+    </ThemeProvider>
   );
 }
