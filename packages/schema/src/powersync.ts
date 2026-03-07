@@ -65,6 +65,18 @@ export const reportsTable = new Table({
   created_at: column.text,
 });
 
+export const aiRequestsTable = new Table({
+  inspection_id: column.text,
+  finding_id: column.text,
+  request_type: column.text,
+  status: column.text,
+  input_data: column.text,
+  result: column.text,
+  error: column.text,
+  created_at: column.text,
+  updated_at: column.text,
+});
+
 // ---------------------------------------------------------------------------
 // Assembled schema
 // ---------------------------------------------------------------------------
@@ -76,4 +88,5 @@ export const powersyncSchema = new Schema({
   findings: findingsTable,
   photos: photosTable,
   reports: reportsTable,
+  ai_requests: aiRequestsTable,
 });

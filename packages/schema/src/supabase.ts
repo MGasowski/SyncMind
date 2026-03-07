@@ -136,6 +136,46 @@ export const photos = pgTable(
   (table) => [index("photos_finding_id_idx").on(table.findingId)],
 );
 
+// ── AI Requests ─────────────────────────────────────────────────────────────
+export const aiRequests = pgTable(
+  "ai_requests",
+  {
+    id: uuid("id")
+      .primaryKey()
+      .default(sql`gen_random_uuid()`),
+    inspectionId: uuid("inspection_id")
+      .references(() => inspections.id, { onDelete: "cascade" })
+      .notNull(),
+    findingId: uuid("finding_id").references(() => findings.id, {
+      onDelete: "set null",
+    }),
+    requestType: text("request_type").notNull(),
+    status: text("status").default("pending").notNull(),
+    inputData: text("input_data"),
+    result: text("result"),
+    error: text("error"),
+    createdAt: timestamptz("created_at")
+      .default(sql`now()`)
+      .notNull(),
+    updatedAt: timestamptz("updated_at")
+      .default(sql`now()`)
+      .notNull(),
+  },
+  (table) => [
+    index("ai_requests_inspection_id_idx").on(table.inspectionId),
+    index("ai_requests_status_idx").on(table.status),
+    index("ai_requests_finding_id_idx").on(table.findingId),
+    check(
+      "ai_requests_type_check",
+      sql`${table.requestType} IN ('suggestion', 'report')`,
+    ),
+    check(
+      "ai_requests_status_check",
+      sql`${table.status} IN ('pending', 'processing', 'completed', 'failed')`,
+    ),
+  ],
+);
+
 // ── Reports ─────────────────────────────────────────────────────────────────
 export const reports = pgTable(
   "reports",
