@@ -16,7 +16,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 2: Authentication** - Users can create accounts and manage sessions in both mobile and web apps via shared Supabase Auth (completed 2026-03-06)
 - [x] **Phase 3: Sync Infrastructure** - Offline-first data layer with PowerSync Sync Streams working across both apps with shared schema and conflict resolution (completed 2026-03-06)
 - [x] **Phase 4: Inspection Workflow** - Mobile app: inspectors walk through template-driven checklists capturing findings and photos offline (completed 2026-03-06)
-- [ ] **Phase 5: AI Copilot** - AI assists inspectors with suggestions, issue flagging, and report generation (primarily mobile, shared agent config)
+- [x] **Phase 5: AI Copilot** - AI assists inspectors with suggestions, issue flagging, and report generation (primarily mobile, shared agent config) (completed 2026-03-07)
 - [ ] **Phase 6: Team Dashboard** - Web app: office staff monitor all inspections in real-time with filtering and report viewing
 
 ## Phase Details
@@ -112,11 +112,11 @@ Plans:
   2. Dashboard updates live as field workers sync new data from mobile -- no manual refresh needed
   3. User can filter the inspection list by status, assignee, and date
   4. User can open any completed inspection and view its full AI-generated report
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 06-01: TBD
-- [ ] 06-02: TBD
+- [ ] 06-01-PLAN.md -- Inspection list table with reactive PowerSync queries, status/assignee/date filters, real-time sync updates
+- [ ] 06-02-PLAN.md -- Inspection detail route with AI-generated report viewing (executive summary, findings, recommendations)
 
 ## Progress
 
@@ -129,5 +129,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | 2. Authentication | 2/2 | Complete   | 2026-03-06 |
 | 3. Sync Infrastructure | 2/2 | Complete   | 2026-03-06 |
 | 4. Inspection Workflow | 2/2 | Complete   | 2026-03-06 |
-| 5. AI Copilot | 1/3 | In Progress|  |
+| 5. AI Copilot | 3/3 | Complete   | 2026-03-07 |
 | 6. Team Dashboard | 0/2 | Not started | - |
