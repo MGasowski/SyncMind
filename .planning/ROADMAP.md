@@ -1,4 +1,4 @@
-# Roadmap: SyncMind
+# Roadmap: FieldPulse
 
 ## Milestones
 
@@ -16,7 +16,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 <details>
 <summary>v1.0 MVP (Phases 1-6) - SHIPPED 2026-03-07</summary>
 
-- [x] **Phase 1: Foundation** - Clean monorepo with @syncmind packages, inspection schema, and both apps running (completed 2026-03-06)
+- [x] **Phase 1: Foundation** - Clean monorepo with @fieldpulse packages, inspection schema, and both apps running (completed 2026-03-06)
 - [x] **Phase 2: Authentication** - Users can create accounts and manage sessions in both mobile and web apps via shared Supabase Auth (completed 2026-03-06)
 - [x] **Phase 3: Sync Infrastructure** - Offline-first data layer with PowerSync Sync Streams working across both apps with shared schema and conflict resolution (completed 2026-03-06)
 - [x] **Phase 4: Inspection Workflow** - Mobile app: inspectors walk through template-driven checklists capturing findings and photos offline (completed 2026-03-06)
@@ -24,14 +24,14 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 6: Team Dashboard** - Web app: office staff monitor all inspections in real-time with filtering and report viewing (completed 2026-03-07)
 
 ### Phase 1: Foundation
-**Goal**: A clean @syncmind monorepo with two running app shells (React Native mobile + TanStack Start web), four shared packages (schema, types, ai, auth), and full inspection domain schema
+**Goal**: A clean @fieldpulse monorepo with two running app shells (React Native mobile + TanStack Start web), four shared packages (schema, types, ai, auth), and full inspection domain schema
 **Depends on**: Nothing (first phase)
 **Requirements**: None directly (enables all subsequent phases)
 **Success Criteria** (what must be TRUE):
   1. Monorepo builds and runs both apps from a single workspace
-  2. React Native (Expo) mobile app launches with a SyncMind hello screen
-  3. TanStack Start web app runs locally with a SyncMind hello route
-  4. Shared packages exist: @syncmind/schema, @syncmind/types, @syncmind/ai, @syncmind/auth
+  2. React Native (Expo) mobile app launches with a FieldPulse hello screen
+  3. TanStack Start web app runs locally with a FieldPulse hello route
+  4. Shared packages exist: @fieldpulse/schema, @fieldpulse/types, @fieldpulse/ai, @fieldpulse/auth
   5. Inspection database schema defined in Drizzle and PowerSync formats
   6. Mastra agent configuration initialized with inspection copilot system prompt
   7. No @acme/ boilerplate or tRPC references remain
@@ -99,13 +99,13 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 ### v1.1 UI Design & Brand (In Progress)
 
-**Milestone Goal:** Full visual redesign and brand voice overhaul across both apps -- fireworks-level polish with SyncMind personality.
+**Milestone Goal:** Full visual redesign and brand voice overhaul across both apps -- fireworks-level polish with FieldPulse personality.
 
 - [ ] **Phase 7: Design System** - Unified color palette, typography, spacing system, and dark mode across both mobile and web apps
 - [ ] **Phase 8: Motion & Interaction** - Smooth animated transitions and polished micro-interactions on all interactive elements
 - [ ] **Phase 9: Mobile Bottom Sheet** - Gesture-driven bottom sheet replacing Animated View for AI suggestions on mobile
 - [ ] **Phase 10: Web Side Sheet** - Animated side sheet panels for filters and inspection detail on the web dashboard
-- [ ] **Phase 11: Brand Voice** - SyncMind personality rewrite of all UI copy across both apps
+- [ ] **Phase 11: Brand Voice** - FieldPulse personality rewrite of all UI copy across both apps
 
 ## Phase Details
 
@@ -158,13 +158,13 @@ Plans:
 **Plans**: TBD
 
 ### Phase 11: Brand Voice
-**Goal**: Every piece of UI copy across both apps speaks with the SyncMind personality -- friendly-professional, consistent, and branded
+**Goal**: Every piece of UI copy across both apps speaks with the FieldPulse personality -- friendly-professional, consistent, and branded
 **Depends on**: Phase 9, Phase 10 (all UI must be final before copy rewrite)
 **Requirements**: BRAND-01, BRAND-02, BRAND-03
 **Success Criteria** (what must be TRUE):
-  1. User sees "SyncMind" branding throughout both apps instead of generic "AI" references
+  1. User sees "FieldPulse" branding throughout both apps instead of generic "AI" references
   2. All UI copy (labels, messages, empty states, errors) reads with a consistent friendly-professional tone
-  3. Feature names use SyncMind branding (e.g., "SyncMind Summary" instead of "AI Analysis", "SyncMind Suggestions" instead of "AI Suggestions")
+  3. Feature names use FieldPulse branding (e.g., "FieldPulse Summary" instead of "AI Analysis", "FieldPulse Suggestions" instead of "AI Suggestions")
 **Plans**: TBD
 
 ## Progress

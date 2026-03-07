@@ -1,11 +1,11 @@
-# Requirements: SyncMind
+# Requirements: FieldPulse
 
 **Defined:** 2026-03-06
 **Core Value:** Field inspectors can complete full AI-assisted inspections without internet connectivity, and all data syncs automatically when they reconnect.
 
-## v1 Requirements
+## v1.0 Requirements (Complete)
 
-Requirements for hackathon submission. Each maps to roadmap phases.
+All 24 requirements shipped and verified.
 
 ### Authentication
 
@@ -49,9 +49,36 @@ Requirements for hackathon submission. Each maps to roadmap phases.
 - [x] **DASH-03**: User can filter inspections by status, assignee, and date
 - [x] **DASH-04**: User can view a completed inspection's report
 
-## v2 Requirements
+## v1.1 Requirements
 
-Deferred to post-hackathon. Tracked but not in current roadmap.
+Requirements for UI Design & Brand milestone. Each maps to roadmap phases.
+
+### Visual Design
+
+- [x] **VIS-01**: User sees a consistent color palette and typography across all screens on both mobile and web
+- [ ] **VIS-02**: User sees consistent spacing and layout patterns across all screens
+- [ ] **VIS-03**: User experiences smooth animated transitions between screens and states
+- [ ] **VIS-04**: User sees polished micro-interactions on buttons, cards, and interactive elements
+- [x] **VIS-05**: User can switch between light and dark mode on both apps
+
+### Mobile Bottom Sheet
+
+- [ ] **SHEET-01**: User sees AI suggestions appear in a gesture-driven bottom sheet with spring animations
+- [ ] **SHEET-02**: User can swipe to dismiss the AI suggestion bottom sheet
+
+### Web Side Sheet
+
+- [ ] **SIDE-01**: User can open a filters panel as a side sheet sliding from the edge
+- [ ] **SIDE-02**: User can click an inspection to view its detail in a side sheet panel
+- [ ] **SIDE-03**: User sees smooth slide-in/out animations on side sheet open/close
+
+### Brand Voice
+
+- [ ] **BRAND-01**: User sees "FieldPulse" branding instead of generic "AI" references throughout both apps
+- [ ] **BRAND-02**: User reads UI copy with a consistent, friendly-professional FieldPulse personality
+- [ ] **BRAND-03**: User sees branded feature names (e.g., "FieldPulse Summary" instead of "AI Analysis")
+
+## Future Requirements
 
 ### Stretch - Cactus Integration
 
@@ -66,6 +93,9 @@ Deferred to post-hackathon. Tracked but not in current roadmap.
 - **FUT-03**: Push notifications for inspection assignments
 - **FUT-04**: Photo annotation (draw on images to highlight issues)
 - **FUT-05**: Historical analytics and trend reporting
+- **VIS-06**: Skeleton loading states with shimmer animations
+- **VIS-07**: Celebration animations on inspection completion
+- **SHEET-03**: Bottom sheet resize to half/full height with snap points
 
 ## Out of Scope
 
@@ -76,10 +106,15 @@ Deferred to post-hackathon. Tracked but not in current roadmap.
 | Real-time chat between inspectors | High complexity, not core to inspection workflow |
 | Video capture | Storage/bandwidth costs, photos sufficient |
 | Multi-language support | English only for hackathon |
+| Custom theme editor | Over-engineering for hackathon — ship with curated light/dark themes |
+| Accessibility audit (WCAG) | Important but not demo-critical for hackathon |
+| Native splash screen redesign | Expo splash is fine, focus on in-app experience |
 
 ## Traceability
 
 Which phases cover which requirements. Updated during roadmap creation.
+
+### v1.0 (Complete)
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
@@ -108,11 +143,29 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DASH-03 | Phase 6 | Complete |
 | DASH-04 | Phase 6 | Complete |
 
+### v1.1
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| VIS-01 | Phase 7 | Complete |
+| VIS-02 | Phase 7 | Pending |
+| VIS-03 | Phase 8 | Pending |
+| VIS-04 | Phase 8 | Pending |
+| VIS-05 | Phase 7 | Complete |
+| SHEET-01 | Phase 9 | Pending |
+| SHEET-02 | Phase 9 | Pending |
+| SIDE-01 | Phase 10 | Pending |
+| SIDE-02 | Phase 10 | Pending |
+| SIDE-03 | Phase 10 | Pending |
+| BRAND-01 | Phase 11 | Pending |
+| BRAND-02 | Phase 11 | Pending |
+| BRAND-03 | Phase 11 | Pending |
+
 **Coverage:**
-- v1 requirements: 24 total
-- Mapped to phases: 24
+- v1.1 requirements: 13 total
+- Mapped to phases: 13
 - Unmapped: 0
 
 ---
 *Requirements defined: 2026-03-06*
-*Last updated: 2026-03-06 after roadmap revision*
+*Last updated: 2026-03-07 after v1.1 roadmap created*
