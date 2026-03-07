@@ -83,19 +83,36 @@ class SupabaseConnector implements PowerSyncBackendConnector {
 
 /**
  * PowerSync database instance for the web dashboard.
- * Uses IndexedDB/OPFS for local storage instead of SQLite.
+ * Lazy-initialized to avoid running on the server during SSR.
  */
-export const powerSync = new PowerSyncDatabase({
-  schema: powersyncSchema,
-  database: { dbFilename: "syncmind-web.db" },
-});
+let _powerSync: PowerSyncDatabase | null = null;
+
+export function getPowerSync(): PowerSyncDatabase {
+  if (!_powerSync) {
+    _powerSync = new PowerSyncDatabase({
+      schema: powersyncSchema,
+      database: { dbFilename: "syncmind-web.db" },
+    });
+  }
+  return _powerSync;
+}
+
+// Re-export for backward compat with components that import powerSync directly
+export const powerSync = typeof window !== "undefined" ? getPowerSync() : (null as unknown as PowerSyncDatabase);
 
 /**
  * Initialize PowerSync and connect to Supabase.
  * Call this after the user is authenticated.
  */
 export async function setupPowerSync(): Promise<void> {
-  const connector = new SupabaseConnector();
-  await powerSync.init();
-  await powerSync.connect(connector);
+  try {
+    const db = getPowerSync();
+    console.log("[PowerSync] Connecting to:", powersyncUrl);
+    const connector = new SupabaseConnector();
+    await db.init();
+    await db.connect(connector);
+    console.log("[PowerSync] Connected successfully");
+  } catch (error) {
+    console.error("[PowerSync] Connection failed:", error);
+  }
 }

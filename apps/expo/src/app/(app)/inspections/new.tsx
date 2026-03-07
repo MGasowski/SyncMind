@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { uuid } from "../../../utils/uuid";
 import {
   ActivityIndicator,
   Alert,
@@ -40,7 +41,7 @@ export default function NewInspectionScreen() {
 
     setSubmitting(true);
     try {
-      const newId = crypto.randomUUID();
+      const newId = uuid();
 
       const {
         data: { user },

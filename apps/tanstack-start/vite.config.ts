@@ -16,4 +16,10 @@ export default defineConfig({
     viteReact(),
     tailwindcss(),
   ],
+  optimizeDeps: {
+    exclude: ["@powersync/web"],
+  },
+  worker: {
+    format: "es",
+  },
 });

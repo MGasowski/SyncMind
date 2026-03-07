@@ -94,7 +94,13 @@ export const powerSync = new PowerSyncDatabase({
  * Call this after the user is authenticated.
  */
 export async function setupPowerSync(): Promise<void> {
-  const connector = new SupabaseConnector();
-  await powerSync.init();
-  await powerSync.connect(connector);
+  try {
+    console.log("[PowerSync] Connecting to:", powersyncUrl);
+    const connector = new SupabaseConnector();
+    await powerSync.init();
+    await powerSync.connect(connector);
+    console.log("[PowerSync] Connected successfully");
+  } catch (error) {
+    console.error("[PowerSync] Connection failed:", error);
+  }
 }

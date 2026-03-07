@@ -165,6 +165,17 @@ async function processRequest(
       throw new Error(`Unknown request_type: ${request.request_type}`);
     }
 
+    // If report type, insert into reports table
+    if (request.request_type === "report") {
+      await supabase
+        .from("reports")
+        .insert({
+          inspection_id: request.inspection_id,
+          content: result,
+          ai_generated: true,
+        });
+    }
+
     // Mark as completed
     await supabase
       .from("ai_requests")

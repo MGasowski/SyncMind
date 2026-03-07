@@ -5,7 +5,7 @@ export {
   findings,
   photos,
   reports,
-} from "./supabase.js";
+} from "./supabase";
 
 export {
   powersyncSchema,
@@ -15,4 +15,4 @@ export {
   findingsTable,
   photosTable,
   reportsTable,
-} from "./powersync.js";
+} from "./powersync";

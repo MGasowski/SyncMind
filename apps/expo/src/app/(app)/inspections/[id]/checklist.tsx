@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { uuid } from "../../../../utils/uuid";
 import {
   ActivityIndicator,
   Alert,
@@ -189,7 +190,7 @@ export default function ChecklistScreen() {
           `INSERT INTO findings (id, inspection_id, checklist_item_id, status, severity, notes, created_at, updated_at)
            VALUES (?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))`,
           [
-            crypto.randomUUID(),
+            uuid(),
             inspectionId,
             checklistItemId,
             updates.status ?? "na",
@@ -243,7 +244,7 @@ export default function ChecklistScreen() {
       await db.execute(
         `INSERT INTO ai_requests (id, inspection_id, finding_id, request_type, status, input_data, created_at, updated_at)
          VALUES (?, ?, ?, 'suggestion', 'pending', ?, datetime('now'), datetime('now'))`,
-        [crypto.randomUUID(), inspectionId, findingId, inputData],
+        [uuid(), inspectionId, findingId, inputData],
       );
     }
     setShowAiSheet(true);
@@ -321,7 +322,7 @@ export default function ChecklistScreen() {
     if (result.canceled || !result.assets?.[0]) return;
 
     const asset = result.assets[0];
-    const photoId = crypto.randomUUID();
+    const photoId = uuid();
     const photosDir = FileSystem.documentDirectory + "photos/";
     const localPath = photosDir + photoId + ".jpg";
 
@@ -345,7 +346,7 @@ export default function ChecklistScreen() {
       if (existing) {
         findingId = existing.id;
       } else {
-        findingId = crypto.randomUUID();
+        findingId = uuid();
         await db.execute(
           `INSERT INTO findings (id, inspection_id, checklist_item_id, status, severity, notes, created_at, updated_at)
            VALUES (?, ?, ?, 'na', NULL, NULL, datetime('now'), datetime('now'))`,

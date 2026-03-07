@@ -1,32 +1,48 @@
-import { useEffect } from "react";
-import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { createFileRoute, Outlet, useNavigate } from "@tanstack/react-router";
 import { PowerSyncContext } from "@powersync/react";
 
 import { supabase } from "~/utils/supabase";
-import { powerSync, setupPowerSync } from "~/utils/powersync";
+import { getPowerSync, setupPowerSync } from "~/utils/powersync";
 
 export const Route = createFileRoute("/_authed")({
-  beforeLoad: async () => {
-    const {
-      data: { session },
-    } = await supabase.auth.getSession();
-    if (!session) {
-      throw redirect({ to: "/login" });
-    }
-  },
   component: AuthedLayout,
 });
 
 function AuthedLayout() {
+  const [checking, setChecking] = useState(true);
+  const [authed, setAuthed] = useState(false);
+  const navigate = useNavigate();
+
   useEffect(() => {
-    void setupPowerSync();
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (!session) {
+        void navigate({ to: "/login" });
+      } else {
+        setAuthed(true);
+        void setupPowerSync();
+      }
+      setChecking(false);
+    });
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!session) {
+        void navigate({ to: "/login" });
+      }
+    });
+
     return () => {
-      void powerSync.disconnect();
+      subscription.unsubscribe();
+      void getPowerSync().disconnect();
     };
-  }, []);
+  }, [navigate]);
+
+  if (checking || !authed) {
+    return null;
+  }
 
   return (
-    <PowerSyncContext.Provider value={powerSync}>
+    <PowerSyncContext.Provider value={getPowerSync()}>
       <Outlet />
     </PowerSyncContext.Provider>
   );

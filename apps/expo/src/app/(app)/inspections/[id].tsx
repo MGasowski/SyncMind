@@ -1,4 +1,5 @@
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from "react-native";
+import { uuid } from "../../../utils/uuid";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { usePowerSync, useQuery } from "@powersync/react-native";
 
@@ -120,7 +121,7 @@ export default function InspectionOverviewScreen() {
       await db.execute(
         `INSERT INTO ai_requests (id, inspection_id, finding_id, request_type, status, input_data, created_at, updated_at)
          VALUES (?, ?, NULL, 'report', 'pending', ?, datetime('now'), datetime('now'))`,
-        [crypto.randomUUID(), id, inputData],
+        [uuid(), id, inputData],
       );
     } catch (error) {
       console.error("Failed to complete inspection:", error);
@@ -172,7 +173,7 @@ export default function InspectionOverviewScreen() {
       await db.execute(
         `INSERT INTO ai_requests (id, inspection_id, finding_id, request_type, status, input_data, created_at, updated_at)
          VALUES (?, ?, NULL, 'report', 'pending', ?, datetime('now'), datetime('now'))`,
-        [crypto.randomUUID(), id, inputData],
+        [uuid(), id, inputData],
       );
     } catch (error) {
       console.error("Failed to queue report:", error);
