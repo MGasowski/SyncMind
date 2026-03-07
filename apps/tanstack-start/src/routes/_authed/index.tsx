@@ -4,6 +4,7 @@ import { useQuery } from "@powersync/react";
 
 import SyncStatusBadge from "~/components/SyncStatusBadge";
 import { supabase } from "~/utils/supabase";
+import { useTheme } from "~/utils/theme";
 
 export const Route = createFileRoute("/_authed/")({
   component: DashboardPage,
@@ -12,13 +13,13 @@ export const Route = createFileRoute("/_authed/")({
 const STATUS_OPTIONS = ["all", "in_progress", "completed", "submitted"] as const;
 
 const STATUS_STYLES: Record<string, string> = {
-  in_progress: "bg-blue-100 text-blue-800",
-  completed: "bg-green-100 text-green-800",
-  submitted: "bg-teal-100 text-teal-800",
+  in_progress: "bg-info/10 text-info",
+  completed: "bg-success/10 text-success",
+  submitted: "bg-primary/10 text-primary",
 };
 
 function StatusBadge({ status }: { status: string }) {
-  const style = STATUS_STYLES[status] ?? "bg-slate-100 text-slate-800";
+  const style = STATUS_STYLES[status] ?? "bg-muted text-muted-foreground";
   return (
     <span
       className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${style}`}
@@ -47,6 +48,30 @@ interface InspectionRow {
   created_at: string | null;
   inspector_name: string | null;
   template_name: string | null;
+}
+
+function ThemeToggle() {
+  const { mode, setMode } = useTheme();
+
+  function cycleTheme() {
+    if (mode === "light") setMode("dark");
+    else if (mode === "dark") setMode("system");
+    else setMode("light");
+  }
+
+  const icon = mode === "dark" ? "\u263E" : mode === "light" ? "\u2600" : "\u25D0";
+  const label = mode === "dark" ? "Dark" : mode === "light" ? "Light" : "System";
+
+  return (
+    <button
+      onClick={cycleTheme}
+      className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium text-foreground hover:bg-accent"
+      title={`Theme: ${label}. Click to cycle.`}
+    >
+      <span className="text-base">{icon}</span>
+      <span className="hidden sm:inline">{label}</span>
+    </button>
+  );
 }
 
 function DashboardPage() {
@@ -91,18 +116,19 @@ function DashboardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="border-b border-slate-200 bg-white px-6 py-4">
+      <header className="border-b border-border bg-card px-6 py-4">
         <div className="mx-auto flex max-w-7xl items-center justify-between">
-          <h1 className="text-xl font-bold tracking-tight text-slate-900">
-            SyncMind Dashboard
+          <h1 className="text-xl font-bold tracking-tight text-foreground">
+            FieldPulse Dashboard
           </h1>
           <div className="flex items-center gap-3">
             <SyncStatusBadge />
+            <ThemeToggle />
             <button
               onClick={handleLogout}
-              className="rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800"
+              className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
             >
               Sign Out
             </button>
@@ -111,16 +137,16 @@ function DashboardPage() {
       </header>
 
       {/* Filter Bar */}
-      <div className="border-b border-slate-200 bg-white px-6 py-3">
+      <div className="border-b border-border bg-card px-6 py-3">
         <div className="mx-auto flex max-w-7xl flex-wrap items-end gap-4">
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-600">
+            <label className="mb-1 block text-xs font-medium text-muted-foreground">
               Status
             </label>
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700 shadow-sm focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500"
+              className="rounded-md border border-border bg-input px-3 py-1.5 text-sm text-foreground shadow-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
             >
               {STATUS_OPTIONS.map((s) => (
                 <option key={s} value={s}>
@@ -131,7 +157,7 @@ function DashboardPage() {
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-600">
+            <label className="mb-1 block text-xs font-medium text-muted-foreground">
               Assignee
             </label>
             <input
@@ -139,31 +165,31 @@ function DashboardPage() {
               placeholder="Filter by name..."
               value={assigneeFilter}
               onChange={(e) => setAssigneeFilter(e.target.value)}
-              className="rounded-md border border-slate-300 px-3 py-1.5 text-sm text-slate-700 shadow-sm placeholder:text-slate-400 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500"
+              className="rounded-md border border-border bg-input px-3 py-1.5 text-sm text-foreground shadow-sm placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-600">
+            <label className="mb-1 block text-xs font-medium text-muted-foreground">
               From
             </label>
             <input
               type="date"
               value={dateFrom}
               onChange={(e) => setDateFrom(e.target.value)}
-              className="rounded-md border border-slate-300 px-3 py-1.5 text-sm text-slate-700 shadow-sm focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500"
+              className="rounded-md border border-border bg-input px-3 py-1.5 text-sm text-foreground shadow-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-600">
+            <label className="mb-1 block text-xs font-medium text-muted-foreground">
               To
             </label>
             <input
               type="date"
               value={dateTo}
               onChange={(e) => setDateTo(e.target.value)}
-              className="rounded-md border border-slate-300 px-3 py-1.5 text-sm text-slate-700 shadow-sm focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500"
+              className="rounded-md border border-border bg-input px-3 py-1.5 text-sm text-foreground shadow-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
             />
           </div>
         </div>
@@ -172,55 +198,55 @@ function DashboardPage() {
       {/* Table */}
       <main className="mx-auto max-w-7xl px-6 py-6">
         {filtered.length === 0 ? (
-          <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-slate-300 bg-white py-16">
-            <p className="text-lg font-medium text-slate-600">
+          <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-border bg-card py-16">
+            <p className="text-lg font-medium text-muted-foreground">
               No inspections found
             </p>
-            <p className="mt-1 text-sm text-slate-400">
+            <p className="mt-1 text-sm text-muted-foreground/70">
               Inspections from field workers will appear here as they sync.
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white shadow-sm">
-            <table className="min-w-full divide-y divide-slate-200">
-              <thead className="bg-slate-50">
+          <div className="overflow-x-auto rounded-lg border border-border bg-card shadow-sm">
+            <table className="min-w-full divide-y divide-border">
+              <thead className="bg-muted">
                 <tr>
-                  <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                     Property Address
                   </th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                     Template
                   </th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                     Inspector
                   </th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                     Status
                   </th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                     Started
                   </th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                     Completed
                   </th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                     Action
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-border">
                 {filtered.map((row) => (
                   <tr
                     key={row.id}
-                    className="transition-colors hover:bg-slate-50"
+                    className="transition-colors hover:bg-accent"
                   >
-                    <td className="whitespace-nowrap px-4 py-3 text-sm font-medium text-slate-900">
+                    <td className="whitespace-nowrap px-4 py-3 text-sm font-medium text-foreground">
                       {row.property_address ?? "-"}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-sm text-slate-600">
+                    <td className="whitespace-nowrap px-4 py-3 text-sm text-muted-foreground">
                       {row.template_name ?? "-"}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-sm text-slate-600">
+                    <td className="whitespace-nowrap px-4 py-3 text-sm text-muted-foreground">
                       {row.inspector_name ?? "-"}
                     </td>
                     <td className="whitespace-nowrap px-4 py-3 text-sm">
@@ -230,17 +256,17 @@ function DashboardPage() {
                         "-"
                       )}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-sm text-slate-600">
+                    <td className="whitespace-nowrap px-4 py-3 text-sm text-muted-foreground">
                       {formatDate(row.started_at)}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-sm text-slate-600">
+                    <td className="whitespace-nowrap px-4 py-3 text-sm text-muted-foreground">
                       {formatDate(row.completed_at)}
                     </td>
                     <td className="whitespace-nowrap px-4 py-3 text-sm">
                       <Link
                         to="/inspections/$inspectionId"
                         params={{ inspectionId: row.id }}
-                        className="text-sm font-medium text-teal-700 hover:text-teal-900 hover:underline"
+                        className="text-sm font-medium text-primary hover:text-primary/80 hover:underline"
                       >
                         View
                       </Link>

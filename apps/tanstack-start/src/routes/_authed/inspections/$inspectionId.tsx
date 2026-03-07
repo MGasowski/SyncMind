@@ -35,23 +35,23 @@ function parseReportContent(raw: string | null | undefined): ReportContent | nul
 }
 
 const FINDING_STATUS_COLORS: Record<string, string> = {
-  pass: "bg-green-100 text-green-800",
-  fail: "bg-red-100 text-red-800",
-  needs_attention: "bg-amber-100 text-amber-800",
-  na: "bg-slate-100 text-slate-600",
+  pass: "bg-success/10 text-success",
+  fail: "bg-destructive/10 text-destructive",
+  needs_attention: "bg-warning/10 text-warning",
+  na: "bg-muted text-muted-foreground",
 };
 
 const SEVERITY_COLORS: Record<string, string> = {
-  critical: "bg-red-200 text-red-900",
-  high: "bg-orange-100 text-orange-800",
-  medium: "bg-amber-100 text-amber-800",
-  low: "bg-blue-100 text-blue-800",
+  critical: "bg-destructive/20 text-destructive",
+  high: "bg-warning/20 text-warning",
+  medium: "bg-warning/10 text-warning",
+  low: "bg-info/10 text-info",
 };
 
 const INSPECTION_STATUS_STYLES: Record<string, string> = {
-  in_progress: "bg-blue-100 text-blue-800",
-  completed: "bg-green-100 text-green-800",
-  submitted: "bg-teal-100 text-teal-800",
+  in_progress: "bg-info/10 text-info",
+  completed: "bg-success/10 text-success",
+  submitted: "bg-primary/10 text-primary",
 };
 
 function formatDate(dateStr: string | null | undefined): string {
@@ -143,24 +143,24 @@ function InspectionDetailPage() {
 
   if (!inspection) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50">
-        <p className="text-lg text-slate-500">Inspection not found</p>
+      <div className="flex min-h-screen items-center justify-center bg-background">
+        <p className="text-lg text-muted-foreground">Inspection not found</p>
       </div>
     );
   }
 
   const statusStyle =
     INSPECTION_STATUS_STYLES[inspection.status ?? ""] ??
-    "bg-slate-100 text-slate-800";
+    "bg-muted text-muted-foreground";
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="border-b border-slate-200 bg-white px-6 py-4">
+      <header className="border-b border-border bg-card px-6 py-4">
         <div className="mx-auto max-w-5xl">
           <Link
             to="/"
-            className="inline-flex items-center gap-1 text-sm font-medium text-teal-700 hover:text-teal-900"
+            className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:text-primary/80"
           >
             <span aria-hidden="true">&larr;</span> Back to Dashboard
           </Link>
@@ -170,12 +170,12 @@ function InspectionDetailPage() {
       <main className="mx-auto max-w-5xl px-6 py-6">
         {/* Inspection Metadata */}
         <div className="mb-6">
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className="text-2xl font-bold text-foreground">
             {inspection.property_address ?? "Unknown Property"}
           </h1>
-          <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-slate-600">
+          <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
             {inspection.template_name && (
-              <span className="rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
+              <span className="rounded bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
                 {inspection.template_name}
               </span>
             )}
@@ -195,17 +195,17 @@ function InspectionDetailPage() {
         </div>
 
         {/* Findings Summary Card */}
-        <div className="mb-6 rounded-xl bg-white p-6 shadow-sm">
-          <h2 className="mb-4 text-lg font-semibold text-slate-900">
+        <div className="mb-6 rounded-xl bg-card p-6 shadow-sm">
+          <h2 className="mb-4 text-lg font-semibold text-foreground">
             Findings Summary
           </h2>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             {(
               [
-                { key: "pass", label: "Pass", color: "bg-green-50 text-green-700 border-green-200" },
-                { key: "fail", label: "Fail", color: "bg-red-50 text-red-700 border-red-200" },
-                { key: "needs_attention", label: "Needs Attention", color: "bg-amber-50 text-amber-700 border-amber-200" },
-                { key: "na", label: "N/A", color: "bg-slate-50 text-slate-600 border-slate-200" },
+                { key: "pass", label: "Pass", color: "bg-success/10 text-success border-success/20" },
+                { key: "fail", label: "Fail", color: "bg-destructive/10 text-destructive border-destructive/20" },
+                { key: "needs_attention", label: "Needs Attention", color: "bg-warning/10 text-warning border-warning/20" },
+                { key: "na", label: "N/A", color: "bg-muted text-muted-foreground border-border" },
               ] as const
             ).map(({ key, label, color }) => (
               <div
@@ -223,51 +223,51 @@ function InspectionDetailPage() {
         {reportContent ? (
           <div className="space-y-6">
             {/* Executive Summary */}
-            <div className="rounded-xl border-l-4 border-teal-500 bg-white p-6 shadow-sm">
-              <h2 className="mb-3 text-lg font-semibold text-slate-900">
+            <div className="rounded-xl border-l-4 border-primary bg-card p-6 shadow-sm">
+              <h2 className="mb-3 text-lg font-semibold text-foreground">
                 Executive Summary
               </h2>
-              <p className="leading-relaxed text-slate-700">
+              <p className="leading-relaxed text-muted-foreground">
                 {reportContent.executive_summary}
               </p>
             </div>
 
             {/* Findings Table */}
-            <div className="rounded-xl bg-white p-6 shadow-sm">
-              <h2 className="mb-4 text-lg font-semibold text-slate-900">
+            <div className="rounded-xl bg-card p-6 shadow-sm">
+              <h2 className="mb-4 text-lg font-semibold text-foreground">
                 Detailed Findings
               </h2>
               <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-slate-200">
-                  <thead className="bg-slate-50">
+                <table className="min-w-full divide-y divide-border">
+                  <thead className="bg-muted">
                     <tr>
-                      <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+                      <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                         Item
                       </th>
-                      <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+                      <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                         Status
                       </th>
-                      <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+                      <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                         Severity
                       </th>
-                      <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+                      <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                         Notes
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-border">
                     {reportContent.findings_table.map((finding, idx) => {
                       const statusColor =
                         FINDING_STATUS_COLORS[finding.status] ??
-                        "bg-slate-100 text-slate-600";
+                        "bg-muted text-muted-foreground";
                       const sevColor = finding.severity
                         ? (SEVERITY_COLORS[finding.severity] ??
-                          "bg-slate-100 text-slate-600")
+                          "bg-muted text-muted-foreground")
                         : null;
 
                       return (
-                        <tr key={idx} className="transition-colors hover:bg-slate-50">
-                          <td className="px-4 py-3 text-sm font-medium text-slate-900">
+                        <tr key={idx} className="transition-colors hover:bg-accent">
+                          <td className="px-4 py-3 text-sm font-medium text-foreground">
                             {finding.item}
                           </td>
                           <td className="px-4 py-3 text-sm">
@@ -285,10 +285,10 @@ function InspectionDetailPage() {
                                 {finding.severity}
                               </span>
                             ) : (
-                              <span className="text-slate-400">-</span>
+                              <span className="text-muted-foreground">-</span>
                             )}
                           </td>
-                          <td className="px-4 py-3 text-sm text-slate-600">
+                          <td className="px-4 py-3 text-sm text-muted-foreground">
                             {finding.notes ?? "-"}
                           </td>
                         </tr>
@@ -301,11 +301,11 @@ function InspectionDetailPage() {
 
             {/* Recommendations */}
             {reportContent.recommendations.length > 0 && (
-              <div className="rounded-xl bg-yellow-50 p-6 shadow-sm">
-                <h2 className="mb-3 text-lg font-semibold text-slate-900">
+              <div className="rounded-xl bg-accent p-6 shadow-sm">
+                <h2 className="mb-3 text-lg font-semibold text-foreground">
                   Recommendations
                 </h2>
-                <ol className="list-inside list-decimal space-y-2 text-sm leading-relaxed text-slate-700">
+                <ol className="list-inside list-decimal space-y-2 text-sm leading-relaxed text-muted-foreground">
                   {reportContent.recommendations.map((rec, idx) => (
                     <li key={idx}>{rec}</li>
                   ))}
@@ -314,46 +314,46 @@ function InspectionDetailPage() {
             )}
 
             {/* Footer */}
-            <div className="text-center text-xs text-slate-400">
-              Generated by SyncMind AI Copilot
+            <div className="text-center text-xs text-muted-foreground">
+              Generated by FieldPulse AI Copilot
               {report?.created_at && ` on ${formatDateTime(report.created_at)}`}
             </div>
           </div>
         ) : report && !reportContent ? (
-          <div className="rounded-xl bg-white p-6 text-center shadow-sm">
-            <p className="text-slate-500">
+          <div className="rounded-xl bg-card p-6 text-center shadow-sm">
+            <p className="text-muted-foreground">
               Report data could not be parsed. Raw content may be malformed.
             </p>
           </div>
         ) : aiRequest?.status === "pending" ||
           aiRequest?.status === "processing" ? (
           <div className="space-y-4">
-            <div className="rounded-xl bg-white p-6 shadow-sm">
+            <div className="rounded-xl bg-card p-6 shadow-sm">
               <div className="flex items-center gap-3">
-                <div className="h-5 w-5 animate-spin rounded-full border-2 border-teal-600 border-t-transparent" />
-                <p className="text-sm font-medium text-slate-700">
+                <div className="h-5 w-5 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+                <p className="text-sm font-medium text-foreground">
                   AI is generating the report...
                 </p>
               </div>
               <div className="mt-4 space-y-3">
-                <div className="h-4 w-3/4 animate-pulse rounded bg-slate-200" />
-                <div className="h-4 w-full animate-pulse rounded bg-slate-200" />
-                <div className="h-4 w-2/3 animate-pulse rounded bg-slate-200" />
+                <div className="h-4 w-3/4 animate-pulse rounded bg-muted" />
+                <div className="h-4 w-full animate-pulse rounded bg-muted" />
+                <div className="h-4 w-2/3 animate-pulse rounded bg-muted" />
               </div>
             </div>
           </div>
         ) : aiRequest?.status === "failed" ? (
-          <div className="rounded-xl border border-red-200 bg-red-50 p-6 shadow-sm">
-            <h2 className="text-lg font-semibold text-red-800">
+          <div className="rounded-xl border border-destructive/20 bg-destructive/10 p-6 shadow-sm">
+            <h2 className="text-lg font-semibold text-destructive">
               Report Generation Failed
             </h2>
-            <p className="mt-2 text-sm text-red-700">
+            <p className="mt-2 text-sm text-destructive">
               {aiRequest.error ?? "An unknown error occurred during report generation."}
             </p>
           </div>
         ) : (
-          <div className="rounded-xl bg-white p-6 text-center shadow-sm">
-            <p className="text-slate-500">
+          <div className="rounded-xl bg-card p-6 text-center shadow-sm">
+            <p className="text-muted-foreground">
               No report available for this inspection.
             </p>
           </div>
