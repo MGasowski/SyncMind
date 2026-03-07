@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Foundation** - Clean monorepo with @syncmind packages, inspection schema, and both apps running (completed 2026-03-06)
 - [x] **Phase 2: Authentication** - Users can create accounts and manage sessions in both mobile and web apps via shared Supabase Auth (completed 2026-03-06)
 - [x] **Phase 3: Sync Infrastructure** - Offline-first data layer with PowerSync Sync Streams working across both apps with shared schema and conflict resolution (completed 2026-03-06)
-- [ ] **Phase 4: Inspection Workflow** - Mobile app: inspectors walk through template-driven checklists capturing findings and photos offline
+- [x] **Phase 4: Inspection Workflow** - Mobile app: inspectors walk through template-driven checklists capturing findings and photos offline (completed 2026-03-06)
 - [ ] **Phase 5: AI Copilot** - AI assists inspectors with suggestions, issue flagging, and report generation (primarily mobile, shared agent config)
 - [ ] **Phase 6: Team Dashboard** - Web app: office staff monitor all inspections in real-time with filtering and report viewing
 
@@ -96,12 +96,12 @@ Plans:
   2. When the inspector types notes, AI flags potential issues they might have missed
   3. After completing an inspection, user can generate a full AI-written report summarizing all findings
   4. The generated report includes actionable recommendations based on the inspection results
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 05-01: TBD
-- [ ] 05-02: TBD
-- [ ] 05-03: TBD
+- [ ] 05-01-PLAN.md -- Add ai_requests queue table to schemas, install Mastra with Agent instance, create Supabase Edge Function for AI processing
+- [ ] 05-02-PLAN.md -- Wire AI suggestion trigger into checklist walkthrough with bottom sheet overlay and one-tap accept
+- [ ] 05-03-PLAN.md -- Wire report generation to Complete Inspection action, build report viewing screen with summary, findings, and recommendations
 
 ### Phase 6: Team Dashboard
 **Goal**: On the web dashboard, office staff and managers can view, filter, and review all team inspections updating in real-time
@@ -128,6 +128,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | 1. Foundation | 2/2 | Complete   | 2026-03-06 |
 | 2. Authentication | 2/2 | Complete   | 2026-03-06 |
 | 3. Sync Infrastructure | 2/2 | Complete   | 2026-03-06 |
-| 4. Inspection Workflow | 0/2 | Not started | - |
+| 4. Inspection Workflow | 2/2 | Complete   | 2026-03-06 |
 | 5. AI Copilot | 0/3 | Not started | - |
 | 6. Team Dashboard | 0/2 | Not started | - |
