@@ -22,30 +22,30 @@ interface ReportContent {
 function findingStatusColor(status: string): string {
   switch (status) {
     case "pass":
-      return "bg-green-100 text-green-800";
+      return "bg-success/10 text-success";
     case "fail":
-      return "bg-red-100 text-red-800";
+      return "bg-destructive/10 text-destructive";
     case "needs_attention":
-      return "bg-amber-100 text-amber-800";
+      return "bg-warning/10 text-warning-foreground";
     case "na":
-      return "bg-slate-100 text-slate-600";
+      return "bg-muted text-muted-foreground";
     default:
-      return "bg-slate-100 text-slate-600";
+      return "bg-muted text-muted-foreground";
   }
 }
 
 function severityColor(severity: string): string {
   switch (severity) {
     case "critical":
-      return "bg-red-200 text-red-900";
+      return "bg-destructive/15 text-destructive";
     case "high":
-      return "bg-orange-100 text-orange-800";
+      return "bg-destructive/10 text-destructive";
     case "medium":
-      return "bg-amber-100 text-amber-800";
+      return "bg-warning/10 text-warning-foreground";
     case "low":
-      return "bg-blue-100 text-blue-800";
+      return "bg-info/10 text-info";
     default:
-      return "bg-slate-100 text-slate-600";
+      return "bg-muted text-muted-foreground";
   }
 }
 
@@ -104,9 +104,9 @@ export default function ReportScreen() {
   // Loading state
   if (reportLoading) {
     return (
-      <View className="flex-1 items-center justify-center bg-slate-50">
+      <View className="flex-1 items-center justify-center bg-background">
         <Stack.Screen options={{ title: "Inspection Report" }} />
-        <ActivityIndicator size="large" color="#0f766e" />
+        <ActivityIndicator size="large" color="oklch(0.52 0.14 45)" />
       </View>
     );
   }
@@ -114,38 +114,38 @@ export default function ReportScreen() {
   // Pending / Processing state
   if (!report && aiRequest && (aiRequest.status === "pending" || aiRequest.status === "processing")) {
     return (
-      <ScrollView className="flex-1 bg-slate-50">
+      <ScrollView className="flex-1 bg-background">
         <Stack.Screen options={{ title: "Inspection Report" }} />
 
-        <View className="mx-4 mt-6 items-center rounded-xl bg-white p-8 shadow-sm">
-          <ActivityIndicator size="large" color="#0f766e" />
-          <Text className="mt-4 text-lg font-semibold text-slate-900">
+        <View className="mx-4 mt-6 items-center rounded-xl bg-card p-8 shadow-sm">
+          <ActivityIndicator size="large" color="oklch(0.52 0.14 45)" />
+          <Text className="mt-4 text-lg font-semibold text-foreground">
             AI is generating your inspection report...
           </Text>
-          <Text className="mt-2 text-center text-sm text-slate-500">
+          <Text className="mt-2 text-center text-sm text-muted-foreground">
             The report will appear automatically when ready
           </Text>
         </View>
 
         {/* Skeleton placeholders */}
-        <View className="mx-4 mt-4 rounded-xl bg-white p-5 shadow-sm">
-          <View className="h-4 w-40 animate-pulse rounded bg-slate-200" />
-          <View className="mt-3 h-3 w-full animate-pulse rounded bg-slate-100" />
-          <View className="mt-2 h-3 w-4/5 animate-pulse rounded bg-slate-100" />
-          <View className="mt-2 h-3 w-3/5 animate-pulse rounded bg-slate-100" />
+        <View className="mx-4 mt-4 rounded-xl bg-card p-5 shadow-sm">
+          <View className="h-4 w-40 animate-pulse rounded bg-muted" />
+          <View className="mt-3 h-3 w-full animate-pulse rounded bg-muted/60" />
+          <View className="mt-2 h-3 w-4/5 animate-pulse rounded bg-muted/60" />
+          <View className="mt-2 h-3 w-3/5 animate-pulse rounded bg-muted/60" />
         </View>
 
-        <View className="mx-4 mt-4 rounded-xl bg-white p-5 shadow-sm">
-          <View className="h-4 w-32 animate-pulse rounded bg-slate-200" />
-          <View className="mt-3 h-8 w-full animate-pulse rounded bg-slate-100" />
-          <View className="mt-2 h-8 w-full animate-pulse rounded bg-slate-100" />
-          <View className="mt-2 h-8 w-full animate-pulse rounded bg-slate-100" />
+        <View className="mx-4 mt-4 rounded-xl bg-card p-5 shadow-sm">
+          <View className="h-4 w-32 animate-pulse rounded bg-muted" />
+          <View className="mt-3 h-8 w-full animate-pulse rounded bg-muted/60" />
+          <View className="mt-2 h-8 w-full animate-pulse rounded bg-muted/60" />
+          <View className="mt-2 h-8 w-full animate-pulse rounded bg-muted/60" />
         </View>
 
-        <View className="mx-4 mt-4 mb-8 rounded-xl bg-white p-5 shadow-sm">
-          <View className="h-4 w-44 animate-pulse rounded bg-slate-200" />
-          <View className="mt-3 h-3 w-full animate-pulse rounded bg-slate-100" />
-          <View className="mt-2 h-3 w-4/5 animate-pulse rounded bg-slate-100" />
+        <View className="mx-4 mt-4 mb-8 rounded-xl bg-card p-5 shadow-sm">
+          <View className="h-4 w-44 animate-pulse rounded bg-muted" />
+          <View className="mt-3 h-3 w-full animate-pulse rounded bg-muted/60" />
+          <View className="mt-2 h-3 w-4/5 animate-pulse rounded bg-muted/60" />
         </View>
       </ScrollView>
     );
@@ -154,21 +154,21 @@ export default function ReportScreen() {
   // Error / Failed state
   if (!report && aiRequest?.status === "failed") {
     return (
-      <ScrollView className="flex-1 bg-slate-50">
+      <ScrollView className="flex-1 bg-background">
         <Stack.Screen options={{ title: "Inspection Report" }} />
 
-        <View className="mx-4 mt-6 rounded-xl bg-white p-6 shadow-sm">
-          <Text className="text-lg font-semibold text-red-700">
+        <View className="mx-4 mt-6 rounded-xl bg-card p-6 shadow-sm">
+          <Text className="text-lg font-semibold text-destructive">
             Report Generation Failed
           </Text>
-          <Text className="mt-2 text-sm text-slate-600">
+          <Text className="mt-2 text-sm text-muted-foreground">
             {aiRequest.error || "An unknown error occurred while generating the report."}
           </Text>
           <Pressable
-            className="mt-4 rounded-lg bg-teal-700 px-4 py-3 active:bg-teal-800"
+            className="mt-4 rounded-lg bg-primary px-4 py-3 active:bg-primary/90"
             onPress={handleRetry}
           >
-            <Text className="text-center text-base font-semibold text-white">
+            <Text className="text-center text-base font-semibold text-primary-foreground">
               Retry Report Generation
             </Text>
           </Pressable>
@@ -180,9 +180,9 @@ export default function ReportScreen() {
   // No report and no request
   if (!report) {
     return (
-      <View className="flex-1 items-center justify-center bg-slate-50">
+      <View className="flex-1 items-center justify-center bg-background">
         <Stack.Screen options={{ title: "Inspection Report" }} />
-        <Text className="text-base text-slate-500">No report available yet.</Text>
+        <Text className="text-base text-muted-foreground">No report available yet.</Text>
       </View>
     );
   }
@@ -192,9 +192,9 @@ export default function ReportScreen() {
 
   if (!content) {
     return (
-      <View className="flex-1 items-center justify-center bg-slate-50">
+      <View className="flex-1 items-center justify-center bg-background">
         <Stack.Screen options={{ title: "Inspection Report" }} />
-        <Text className="text-base text-slate-500">
+        <Text className="text-base text-muted-foreground">
           Unable to parse report content.
         </Text>
       </View>
@@ -202,27 +202,27 @@ export default function ReportScreen() {
   }
 
   return (
-    <ScrollView className="flex-1 bg-slate-50">
+    <ScrollView className="flex-1 bg-background">
       <Stack.Screen options={{ title: "Inspection Report" }} />
 
       {/* Header */}
-      <View className="mx-4 mt-6 rounded-xl bg-white p-5 shadow-sm">
-        <Text className="text-xl font-bold text-slate-900">
+      <View className="mx-4 mt-6 rounded-xl bg-card p-5 shadow-sm">
+        <Text className="text-xl font-bold text-foreground">
           {inspection?.property_address || "Inspection Report"}
         </Text>
         {inspection?.template_name ? (
-          <Text className="mt-1 text-sm text-slate-500">
+          <Text className="mt-1 text-sm text-muted-foreground">
             {inspection.template_name}
           </Text>
         ) : null}
         <View className="mt-3 flex-row items-center">
           {inspection?.completed_at ? (
-            <Text className="text-xs text-slate-400">
+            <Text className="text-xs text-muted-foreground">
               Completed: {new Date(inspection.completed_at).toLocaleDateString()}
             </Text>
           ) : null}
-          <View className="ml-auto rounded-full bg-teal-100 px-3 py-1">
-            <Text className="text-xs font-semibold text-teal-800">
+          <View className="ml-auto rounded-full bg-accent px-3 py-1">
+            <Text className="text-xs font-semibold text-accent-foreground">
               AI-Generated Report
             </Text>
           </View>
@@ -230,14 +230,14 @@ export default function ReportScreen() {
       </View>
 
       {/* Executive Summary */}
-      <View className="mx-4 mt-4 overflow-hidden rounded-xl bg-white shadow-sm">
+      <View className="mx-4 mt-4 overflow-hidden rounded-xl bg-card shadow-sm">
         <View className="flex-row">
-          <View className="w-1 bg-teal-600" />
+          <View className="w-1 bg-primary" />
           <View className="flex-1 p-5">
-            <Text className="mb-3 text-base font-semibold text-slate-900">
+            <Text className="mb-3 text-base font-semibold text-foreground">
               Executive Summary
             </Text>
-            <Text className="text-sm leading-6 text-slate-700">
+            <Text className="text-sm leading-6 text-foreground">
               {content.executive_summary}
             </Text>
           </View>
@@ -245,20 +245,20 @@ export default function ReportScreen() {
       </View>
 
       {/* Findings Table */}
-      <View className="mx-4 mt-4 rounded-xl bg-white p-5 shadow-sm">
-        <Text className="mb-4 text-base font-semibold text-slate-900">
+      <View className="mx-4 mt-4 rounded-xl bg-card p-5 shadow-sm">
+        <Text className="mb-4 text-base font-semibold text-foreground">
           Findings
         </Text>
 
         {/* Table Header */}
-        <View className="flex-row border-b border-slate-200 pb-2">
-          <Text className="flex-1 text-xs font-semibold uppercase text-slate-500">
+        <View className="flex-row border-b border-border pb-2">
+          <Text className="flex-1 text-xs font-semibold uppercase text-muted-foreground">
             Item
           </Text>
-          <Text className="w-20 text-center text-xs font-semibold uppercase text-slate-500">
+          <Text className="w-20 text-center text-xs font-semibold uppercase text-muted-foreground">
             Status
           </Text>
-          <Text className="w-20 text-center text-xs font-semibold uppercase text-slate-500">
+          <Text className="w-20 text-center text-xs font-semibold uppercase text-muted-foreground">
             Severity
           </Text>
         </View>
@@ -267,10 +267,10 @@ export default function ReportScreen() {
         {content.findings_table.map((finding, index) => (
           <View
             key={index}
-            className={`border-b border-slate-100 py-3 ${index % 2 === 1 ? "bg-slate-50" : "bg-white"}`}
+            className={`border-b border-border/50 py-3 ${index % 2 === 1 ? "bg-muted/30" : "bg-card"}`}
           >
             <View className="flex-row items-center">
-              <Text className="flex-1 text-sm text-slate-800">
+              <Text className="flex-1 text-sm text-foreground">
                 {finding.item}
               </Text>
               <View className="w-20 items-center">
@@ -292,13 +292,13 @@ export default function ReportScreen() {
                     </Text>
                   </View>
                 ) : (
-                  <Text className="text-xs text-slate-400">--</Text>
+                  <Text className="text-xs text-muted-foreground">--</Text>
                 )}
               </View>
             </View>
             {finding.notes ? (
               <Text
-                className="mt-1 text-xs text-slate-500"
+                className="mt-1 text-xs text-muted-foreground"
                 numberOfLines={2}
               >
                 {finding.notes}
@@ -309,16 +309,16 @@ export default function ReportScreen() {
       </View>
 
       {/* Recommendations */}
-      <View className="mx-4 mt-4 rounded-xl bg-yellow-50 p-5 shadow-sm">
-        <Text className="mb-3 text-base font-semibold text-slate-900">
+      <View className="mx-4 mt-4 rounded-xl bg-warning/10 p-5 shadow-sm">
+        <Text className="mb-3 text-base font-semibold text-foreground">
           Recommendations
         </Text>
         {content.recommendations.map((rec, index) => (
           <View key={index} className="mb-2 flex-row">
-            <Text className="mr-2 text-sm font-semibold text-teal-700">
+            <Text className="mr-2 text-sm font-semibold text-primary">
               {index + 1}.
             </Text>
-            <Text className="flex-1 text-sm leading-5 text-slate-700">
+            <Text className="flex-1 text-sm leading-5 text-foreground">
               {rec}
             </Text>
           </View>
@@ -327,11 +327,11 @@ export default function ReportScreen() {
 
       {/* Footer */}
       <View className="mx-4 mt-6 mb-8 items-center">
-        <Text className="text-xs text-slate-400">
-          Generated by SyncMind AI Copilot
+        <Text className="text-xs text-muted-foreground">
+          Generated by FieldPulse AI Copilot
         </Text>
         {report.created_at ? (
-          <Text className="mt-1 text-xs text-slate-400">
+          <Text className="mt-1 text-xs text-muted-foreground">
             {new Date(report.created_at).toLocaleString()}
           </Text>
         ) : null}

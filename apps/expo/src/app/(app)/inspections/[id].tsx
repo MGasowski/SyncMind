@@ -16,13 +16,13 @@ function parseChecklistItems(raw: string | null): unknown[] {
 function statusColor(status: string | null): string {
   switch (status) {
     case "in_progress":
-      return "bg-amber-100 text-amber-800";
+      return "bg-warning/10 text-warning-foreground";
     case "completed":
-      return "bg-green-100 text-green-800";
+      return "bg-success/10 text-success";
     case "submitted":
-      return "bg-blue-100 text-blue-800";
+      return "bg-info/10 text-info";
     default:
-      return "bg-slate-100 text-slate-800";
+      return "bg-muted text-muted-foreground";
   }
 }
 
@@ -182,38 +182,38 @@ export default function InspectionOverviewScreen() {
 
   if (inspectionLoading) {
     return (
-      <View className="flex-1 items-center justify-center bg-white">
+      <View className="flex-1 items-center justify-center bg-background">
         <Stack.Screen options={{ title: "Inspection" }} />
-        <ActivityIndicator size="large" color="#0f766e" />
-        <Text className="mt-4 text-base text-slate-500">Loading...</Text>
+        <ActivityIndicator size="large" color="oklch(0.52 0.14 45)" />
+        <Text className="mt-4 text-base text-muted-foreground">Loading...</Text>
       </View>
     );
   }
 
   if (!inspection) {
     return (
-      <View className="flex-1 items-center justify-center bg-white">
+      <View className="flex-1 items-center justify-center bg-background">
         <Stack.Screen options={{ title: "Inspection" }} />
-        <Text className="text-base text-slate-500">Inspection not found.</Text>
+        <Text className="text-base text-muted-foreground">Inspection not found.</Text>
       </View>
     );
   }
 
   return (
-    <ScrollView className="flex-1 bg-slate-50">
+    <ScrollView className="flex-1 bg-background">
       <Stack.Screen
         options={{ title: inspection.property_address || "Inspection" }}
       />
 
       {/* Header Card */}
-      <View className="mx-4 mt-6 rounded-xl bg-white p-5 shadow-sm">
+      <View className="mx-4 mt-6 rounded-xl bg-card p-5 shadow-sm">
         <View className="flex-row items-start justify-between">
           <View className="flex-1">
-            <Text className="text-xl font-bold text-slate-900">
+            <Text className="text-xl font-bold text-foreground">
               {inspection.property_address}
             </Text>
             {inspection.template_name ? (
-              <Text className="mt-1 text-sm text-slate-500">
+              <Text className="mt-1 text-sm text-muted-foreground">
                 {inspection.template_name}
               </Text>
             ) : null}
@@ -221,8 +221,8 @@ export default function InspectionOverviewScreen() {
 
           {/* AI Report Ready Badge */}
           {report && inspection.status === "completed" ? (
-            <View className="ml-2 rounded-full bg-green-100 px-2.5 py-1">
-              <Text className="text-xs font-semibold text-green-800">
+            <View className="ml-2 rounded-full bg-success/10 px-2.5 py-1">
+              <Text className="text-xs font-semibold text-success">
                 AI Report Ready
               </Text>
             </View>
@@ -241,41 +241,41 @@ export default function InspectionOverviewScreen() {
       </View>
 
       {/* Progress Card */}
-      <View className="mx-4 mt-4 rounded-xl bg-white p-5 shadow-sm">
-        <Text className="mb-3 text-base font-semibold text-slate-900">
+      <View className="mx-4 mt-4 rounded-xl bg-card p-5 shadow-sm">
+        <Text className="mb-3 text-base font-semibold text-foreground">
           Progress
         </Text>
 
         {/* Progress Bar */}
-        <View className="h-3 overflow-hidden rounded-full bg-slate-200">
+        <View className="h-3 overflow-hidden rounded-full bg-muted">
           <View
-            className="h-3 rounded-full bg-teal-700"
+            className="h-3 rounded-full bg-primary"
             style={{ width: `${progressPercent}%` }}
           />
         </View>
 
-        <Text className="mt-2 text-sm text-slate-600">
+        <Text className="mt-2 text-sm text-muted-foreground">
           {completed} of {totalItems} items completed ({progressPercent}%)
         </Text>
       </View>
 
       {/* Property Details Card */}
       {inspection.property_type ? (
-        <View className="mx-4 mt-4 rounded-xl bg-white p-5 shadow-sm">
-          <Text className="mb-2 text-base font-semibold text-slate-900">
+        <View className="mx-4 mt-4 rounded-xl bg-card p-5 shadow-sm">
+          <Text className="mb-2 text-base font-semibold text-foreground">
             Property Details
           </Text>
           <View className="flex-row">
-            <Text className="text-sm font-medium text-slate-500">Type: </Text>
-            <Text className="text-sm text-slate-700">
+            <Text className="text-sm font-medium text-muted-foreground">Type: </Text>
+            <Text className="text-sm text-foreground">
               {inspection.property_type}
             </Text>
           </View>
           <View className="mt-1 flex-row">
-            <Text className="text-sm font-medium text-slate-500">
+            <Text className="text-sm font-medium text-muted-foreground">
               Address:{" "}
             </Text>
-            <Text className="flex-1 text-sm text-slate-700">
+            <Text className="flex-1 text-sm text-foreground">
               {inspection.property_address}
             </Text>
           </View>
@@ -285,20 +285,20 @@ export default function InspectionOverviewScreen() {
       {/* Action Buttons */}
       <View className="mx-4 mt-6 pb-8">
         <Pressable
-          className="rounded-lg bg-teal-700 px-4 py-3.5 active:bg-teal-800"
+          className="rounded-lg bg-primary px-4 py-3.5 active:bg-primary/90"
           onPress={() => router.push(`/inspections/${id}/checklist`)}
         >
-          <Text className="text-center text-base font-semibold text-white">
+          <Text className="text-center text-base font-semibold text-primary-foreground">
             Continue Checklist
           </Text>
         </Pressable>
 
         {allDone && inspection.status !== "completed" ? (
           <Pressable
-            className="mt-3 rounded-lg bg-green-600 px-4 py-3.5 active:bg-green-700"
+            className="mt-3 rounded-lg bg-success px-4 py-3.5 active:bg-success/90"
             onPress={handleCompleteInspection}
           >
-            <Text className="text-center text-base font-semibold text-white">
+            <Text className="text-center text-base font-semibold text-success-foreground">
               Complete Inspection
             </Text>
           </Pressable>
@@ -309,35 +309,35 @@ export default function InspectionOverviewScreen() {
           <>
             {report ? (
               <Pressable
-                className="mt-3 rounded-lg bg-teal-600 px-4 py-3.5 active:bg-teal-700"
+                className="mt-3 rounded-lg bg-primary/90 px-4 py-3.5 active:bg-primary/80"
                 onPress={() => router.push(`/inspections/${id}/report`)}
               >
-                <Text className="text-center text-base font-semibold text-white">
+                <Text className="text-center text-base font-semibold text-primary-foreground">
                   View Report
                 </Text>
               </Pressable>
             ) : reportPending ? (
-              <View className="mt-3 flex-row items-center justify-center rounded-lg bg-slate-200 px-4 py-3.5">
-                <ActivityIndicator size="small" color="#64748b" />
-                <Text className="ml-2 text-base font-semibold text-slate-500">
+              <View className="mt-3 flex-row items-center justify-center rounded-lg bg-muted px-4 py-3.5">
+                <ActivityIndicator size="small" color="oklch(0.52 0.015 55)" />
+                <Text className="ml-2 text-base font-semibold text-muted-foreground">
                   Generating Report...
                 </Text>
               </View>
             ) : reportRequest?.status === "failed" ? (
               <Pressable
-                className="mt-3 rounded-lg bg-red-100 px-4 py-3.5 active:bg-red-200"
+                className="mt-3 rounded-lg bg-destructive/10 px-4 py-3.5 active:bg-destructive/20"
                 onPress={handleRetryReport}
               >
-                <Text className="text-center text-base font-semibold text-red-700">
+                <Text className="text-center text-base font-semibold text-destructive">
                   Report Failed - Retry
                 </Text>
               </Pressable>
             ) : !reportRequest ? (
               <Pressable
-                className="mt-3 rounded-lg bg-teal-100 px-4 py-3.5 active:bg-teal-200"
+                className="mt-3 rounded-lg bg-accent px-4 py-3.5 active:bg-accent/80"
                 onPress={handleManualQueueReport}
               >
-                <Text className="text-center text-base font-semibold text-teal-700">
+                <Text className="text-center text-base font-semibold text-primary">
                   Generate AI Report
                 </Text>
               </Pressable>

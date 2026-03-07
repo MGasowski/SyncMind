@@ -25,17 +25,17 @@ interface AISuggestionSheetProps {
 }
 
 const STATUS_COLORS: Record<string, string> = {
-  pass: "bg-green-600",
-  fail: "bg-red-600",
-  needs_attention: "bg-amber-500",
-  na: "bg-slate-500",
+  pass: "bg-success",
+  fail: "bg-destructive",
+  needs_attention: "bg-warning",
+  na: "bg-secondary",
 };
 
 const SEVERITY_COLORS: Record<string, string> = {
-  low: "bg-blue-500",
-  medium: "bg-amber-500",
-  high: "bg-orange-500",
-  critical: "bg-red-600",
+  low: "bg-info",
+  medium: "bg-warning",
+  high: "bg-destructive/80",
+  critical: "bg-destructive",
 };
 
 export function AISuggestionSheet({
@@ -78,21 +78,24 @@ export function AISuggestionSheet({
 
       {/* Sheet */}
       <Animated.View
-        className="absolute bottom-0 left-0 right-0 rounded-t-2xl bg-white px-5 pb-10 pt-4 shadow-lg"
+        className="absolute bottom-0 left-0 right-0 rounded-t-2xl bg-card px-5 pb-10 pt-4 shadow-lg"
         style={{ transform: [{ translateY }] }}
       >
+        {/* Handle bar */}
+        <View className="mb-3 self-center h-1 w-10 rounded-full bg-muted" />
+
         {isPending && !suggestion ? (
           /* Pending state */
           <View className="items-center py-6">
             <ActivityIndicator
               size="large"
-              color="#0f766e"
+              color="oklch(0.52 0.14 45)"
               className="mb-3"
             />
-            <Text className="text-base font-semibold text-slate-800">
+            <Text className="text-base font-semibold text-foreground">
               Pending AI analysis...
             </Text>
-            <Text className="mt-1 text-center text-sm text-slate-500">
+            <Text className="mt-1 text-center text-sm text-muted-foreground">
               AI will analyze this item when you're back online
             </Text>
           </View>
@@ -101,30 +104,30 @@ export function AISuggestionSheet({
           <View>
             {/* Header */}
             <View className="mb-3 flex-row items-center">
-              <Text className="text-lg font-bold text-teal-700">
+              <Text className="text-lg font-bold text-primary">
                 AI Suggestion
               </Text>
             </View>
 
             {/* Explanation */}
-            <Text className="mb-3 text-sm leading-5 text-slate-600">
+            <Text className="mb-3 text-sm leading-5 text-muted-foreground">
               {suggestion.explanation}
             </Text>
 
             {/* Badges row */}
             <View className="mb-3 flex-row items-center gap-2">
               <View
-                className={`rounded-full px-3 py-1 ${STATUS_COLORS[suggestion.suggested_status] ?? "bg-slate-500"}`}
+                className={`rounded-full px-3 py-1 ${STATUS_COLORS[suggestion.suggested_status] ?? "bg-secondary"}`}
               >
-                <Text className="text-xs font-semibold text-white">
+                <Text className="text-xs font-semibold text-primary-foreground">
                   {suggestion.suggested_status.replace("_", " ").toUpperCase()}
                 </Text>
               </View>
               {suggestion.suggested_severity ? (
                 <View
-                  className={`rounded-full px-3 py-1 ${SEVERITY_COLORS[suggestion.suggested_severity] ?? "bg-slate-500"}`}
+                  className={`rounded-full px-3 py-1 ${SEVERITY_COLORS[suggestion.suggested_severity] ?? "bg-secondary"}`}
                 >
-                  <Text className="text-xs font-semibold text-white">
+                  <Text className="text-xs font-semibold text-primary-foreground">
                     {suggestion.suggested_severity.toUpperCase()}
                   </Text>
                 </View>
@@ -133,11 +136,11 @@ export function AISuggestionSheet({
 
             {/* Suggested notes preview */}
             {suggestion.suggested_notes ? (
-              <View className="mb-4 rounded-lg bg-slate-50 p-3">
-                <Text className="mb-1 text-xs font-medium text-slate-500">
+              <View className="mb-4 rounded-lg bg-muted/50 p-3">
+                <Text className="mb-1 text-xs font-medium text-muted-foreground">
                   Suggested Notes
                 </Text>
-                <Text className="text-sm text-slate-700" numberOfLines={3}>
+                <Text className="text-sm text-foreground" numberOfLines={3}>
                   {suggestion.suggested_notes}
                 </Text>
               </View>
@@ -146,15 +149,15 @@ export function AISuggestionSheet({
             {/* Action buttons */}
             <View className="flex-row gap-3">
               <Pressable
-                className="flex-1 items-center rounded-lg bg-slate-200 px-4 py-3 active:bg-slate-300"
+                className="flex-1 items-center rounded-lg bg-secondary px-4 py-3 active:bg-secondary/80"
                 onPress={onDismiss}
               >
-                <Text className="text-sm font-semibold text-slate-700">
+                <Text className="text-sm font-semibold text-secondary-foreground">
                   Dismiss
                 </Text>
               </Pressable>
               <Pressable
-                className="flex-1 items-center rounded-lg bg-teal-700 px-4 py-3 active:bg-teal-800"
+                className="flex-1 items-center rounded-lg bg-primary px-4 py-3 active:bg-primary/90"
                 onPress={() =>
                   onAccept({
                     status: suggestion.suggested_status,
@@ -163,7 +166,7 @@ export function AISuggestionSheet({
                   })
                 }
               >
-                <Text className="text-sm font-semibold text-white">
+                <Text className="text-sm font-semibold text-primary-foreground">
                   Accept
                 </Text>
               </Pressable>

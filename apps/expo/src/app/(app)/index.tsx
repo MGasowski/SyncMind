@@ -30,13 +30,13 @@ function formatDate(dateStr: string | null): string {
 function statusColor(status: string | null): string {
   switch (status) {
     case "in_progress":
-      return "bg-amber-100 text-amber-800";
+      return "bg-warning/10 text-warning-foreground";
     case "completed":
-      return "bg-green-100 text-green-800";
+      return "bg-success/10 text-success";
     case "submitted":
-      return "bg-blue-100 text-blue-800";
+      return "bg-info/10 text-info";
     default:
-      return "bg-slate-100 text-slate-800";
+      return "bg-muted text-muted-foreground";
   }
 }
 
@@ -72,28 +72,28 @@ export default function HomeScreen() {
 
   if (isLoading) {
     return (
-      <View className="flex-1 items-center justify-center bg-white">
-        <Stack.Screen options={{ title: "SyncMind" }} />
-        <ActivityIndicator size="large" color="#0f766e" />
-        <Text className="mt-4 text-base text-slate-500">Loading...</Text>
+      <View className="flex-1 items-center justify-center bg-background">
+        <Stack.Screen options={{ title: "FieldPulse" }} />
+        <ActivityIndicator size="large" color="oklch(0.52 0.14 45)" />
+        <Text className="mt-4 text-base text-muted-foreground">Loading...</Text>
       </View>
     );
   }
 
   return (
-    <ScrollView className="flex-1 bg-slate-50">
-      <Stack.Screen options={{ title: "SyncMind" }} />
+    <ScrollView className="flex-1 bg-background">
+      <Stack.Screen options={{ title: "FieldPulse" }} />
 
       {/* Start Inspection Section */}
       <View className="px-4 pt-6 pb-2">
-        <Text className="text-lg font-bold text-slate-900">
+        <Text className="text-lg font-bold text-foreground">
           Start Inspection
         </Text>
       </View>
 
       {templates.length === 0 ? (
-        <View className="mx-4 rounded-xl bg-white p-6">
-          <Text className="text-center text-base text-slate-500">
+        <View className="mx-4 rounded-xl bg-card p-6">
+          <Text className="text-center text-base text-muted-foreground">
             No templates available. Seed templates via Supabase SQL Editor.
           </Text>
         </View>
@@ -104,20 +104,20 @@ export default function HomeScreen() {
             return (
               <Pressable
                 key={template.id}
-                className="mb-3 rounded-xl border border-teal-200 bg-white p-4 active:bg-teal-50"
+                className="mb-3 rounded-xl border border-border bg-card p-5 active:bg-accent"
                 onPress={() =>
                   router.push(`/inspections/new?templateId=${template.id}`)
                 }
               >
-                <Text className="text-base font-semibold text-teal-700">
+                <Text className="text-base font-semibold text-primary">
                   {template.name}
                 </Text>
                 {template.description ? (
-                  <Text className="mt-1 text-sm text-slate-500">
+                  <Text className="mt-1 text-sm text-muted-foreground">
                     {template.description}
                   </Text>
                 ) : null}
-                <Text className="mt-2 text-xs font-medium text-slate-400">
+                <Text className="mt-2 text-xs font-medium text-muted-foreground">
                   {items.length} checklist items
                 </Text>
               </Pressable>
@@ -128,14 +128,14 @@ export default function HomeScreen() {
 
       {/* Recent Inspections Section */}
       <View className="px-4 pt-6 pb-2">
-        <Text className="text-lg font-bold text-slate-900">
+        <Text className="text-lg font-bold text-foreground">
           Recent Inspections
         </Text>
       </View>
 
       {recentInspections.length === 0 ? (
-        <View className="mx-4 rounded-xl bg-white p-6">
-          <Text className="text-center text-base text-slate-500">
+        <View className="mx-4 rounded-xl bg-card p-6">
+          <Text className="text-center text-base text-muted-foreground">
             No inspections yet. Start one by selecting a template above.
           </Text>
         </View>
@@ -144,12 +144,12 @@ export default function HomeScreen() {
           {recentInspections.map((inspection) => (
             <Pressable
               key={inspection.id}
-              className="mb-3 rounded-xl bg-white p-4 active:bg-slate-50"
+              className="mb-3 rounded-xl bg-card p-5 active:bg-accent"
               onPress={() => router.push(`/inspections/${inspection.id}`)}
             >
               <View className="flex-row items-center justify-between">
                 <Text
-                  className="flex-1 text-base font-medium text-slate-900"
+                  className="flex-1 text-base font-medium text-foreground"
                   numberOfLines={1}
                 >
                   {inspection.property_address}
@@ -163,11 +163,11 @@ export default function HomeScreen() {
                 </View>
               </View>
               {inspection.template_name ? (
-                <Text className="mt-1 text-sm text-slate-500">
+                <Text className="mt-1 text-sm text-muted-foreground">
                   {inspection.template_name}
                 </Text>
               ) : null}
-              <Text className="mt-1 text-xs text-slate-400">
+              <Text className="mt-1 text-xs text-muted-foreground">
                 {formatDate(inspection.created_at)}
               </Text>
             </Pressable>

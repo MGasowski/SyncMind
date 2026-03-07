@@ -48,17 +48,17 @@ function parseChecklistItems(raw: string | null): ChecklistItem[] {
 }
 
 const STATUS_OPTIONS: { value: FindingStatus; label: string; color: string; activeColor: string }[] = [
-  { value: "pass", label: "Pass", color: "bg-slate-100 text-slate-600", activeColor: "bg-green-600 text-white" },
-  { value: "fail", label: "Fail", color: "bg-slate-100 text-slate-600", activeColor: "bg-red-600 text-white" },
-  { value: "needs_attention", label: "Attention", color: "bg-slate-100 text-slate-600", activeColor: "bg-amber-500 text-white" },
-  { value: "na", label: "N/A", color: "bg-slate-100 text-slate-600", activeColor: "bg-slate-500 text-white" },
+  { value: "pass", label: "Pass", color: "bg-muted text-muted-foreground", activeColor: "bg-success text-success-foreground" },
+  { value: "fail", label: "Fail", color: "bg-muted text-muted-foreground", activeColor: "bg-destructive text-destructive-foreground" },
+  { value: "needs_attention", label: "Attention", color: "bg-muted text-muted-foreground", activeColor: "bg-warning text-warning-foreground" },
+  { value: "na", label: "N/A", color: "bg-muted text-muted-foreground", activeColor: "bg-secondary text-secondary-foreground" },
 ];
 
 const SEVERITY_OPTIONS: { value: Severity; label: string; color: string; activeColor: string }[] = [
-  { value: "low", label: "Low", color: "bg-slate-100 text-slate-600", activeColor: "bg-blue-500 text-white" },
-  { value: "medium", label: "Medium", color: "bg-slate-100 text-slate-600", activeColor: "bg-amber-500 text-white" },
-  { value: "high", label: "High", color: "bg-slate-100 text-slate-600", activeColor: "bg-orange-500 text-white" },
-  { value: "critical", label: "Critical", color: "bg-slate-100 text-slate-600", activeColor: "bg-red-600 text-white" },
+  { value: "low", label: "Low", color: "bg-muted text-muted-foreground", activeColor: "bg-info text-info-foreground" },
+  { value: "medium", label: "Medium", color: "bg-muted text-muted-foreground", activeColor: "bg-warning text-warning-foreground" },
+  { value: "high", label: "High", color: "bg-muted text-muted-foreground", activeColor: "bg-destructive/80 text-destructive-foreground" },
+  { value: "critical", label: "Critical", color: "bg-muted text-muted-foreground", activeColor: "bg-destructive text-destructive-foreground" },
 ];
 
 export default function ChecklistScreen() {
@@ -405,18 +405,18 @@ export default function ChecklistScreen() {
 
   if (inspectionLoading) {
     return (
-      <View className="flex-1 items-center justify-center bg-white">
+      <View className="flex-1 items-center justify-center bg-background">
         <Stack.Screen options={{ title: "Checklist" }} />
-        <ActivityIndicator size="large" color="#0f766e" />
+        <ActivityIndicator size="large" color="oklch(0.52 0.14 45)" />
       </View>
     );
   }
 
   if (!currentItem) {
     return (
-      <View className="flex-1 items-center justify-center bg-white">
+      <View className="flex-1 items-center justify-center bg-background">
         <Stack.Screen options={{ title: "Checklist" }} />
-        <Text className="text-base text-slate-500">
+        <Text className="text-base text-muted-foreground">
           No checklist items found.
         </Text>
       </View>
@@ -428,26 +428,26 @@ export default function ChecklistScreen() {
   const showSeverity = currentStatus === "fail" || currentStatus === "needs_attention";
 
   return (
-    <View className="flex-1 bg-slate-50">
+    <View className="flex-1 bg-background">
       <Stack.Screen options={{ title: "Checklist" }} />
 
       {/* Top Progress */}
-      <View className="bg-white px-4 pb-3 pt-4 shadow-sm">
+      <View className="bg-card px-4 pb-3 pt-4 shadow-sm">
         <View className="flex-row items-center justify-between">
-          <Text className="text-sm font-medium text-slate-500">
+          <Text className="text-sm font-medium text-muted-foreground">
             Item {currentIndex + 1} of {totalItems}
           </Text>
           {aiRequestCount > 0 ? (
-            <View className="flex-row items-center rounded-full bg-teal-50 px-2 py-0.5">
-              <Text className="text-xs font-medium text-teal-700">
+            <View className="flex-row items-center rounded-full bg-accent px-2 py-0.5">
+              <Text className="text-xs font-medium text-accent-foreground">
                 AI {aiPending ? "analyzing..." : aiSuggestion ? "ready" : ""}
               </Text>
             </View>
           ) : null}
         </View>
-        <View className="mt-2 h-2 overflow-hidden rounded-full bg-slate-200">
+        <View className="mt-2 h-2 overflow-hidden rounded-full bg-muted">
           <View
-            className="h-2 rounded-full bg-teal-700"
+            className="h-2 rounded-full bg-primary"
             style={{ width: `${((currentIndex + 1) / totalItems) * 100}%` }}
           />
         </View>
@@ -457,17 +457,17 @@ export default function ChecklistScreen() {
         {/* Item Header */}
         <View className="mb-4">
           {currentItem.category ? (
-            <View className="mb-2 self-start rounded-full bg-teal-100 px-3 py-1">
-              <Text className="text-xs font-medium text-teal-700">
+            <View className="mb-2 self-start rounded-full bg-accent px-3 py-1">
+              <Text className="text-xs font-medium text-accent-foreground">
                 {currentItem.category}
               </Text>
             </View>
           ) : null}
-          <Text className="text-lg font-bold text-slate-900">
+          <Text className="text-lg font-bold text-foreground">
             {currentItem.label}
           </Text>
           {currentItem.description ? (
-            <Text className="mt-1 text-sm text-slate-500">
+            <Text className="mt-1 text-sm text-muted-foreground">
               {currentItem.description}
             </Text>
           ) : null}
@@ -475,7 +475,7 @@ export default function ChecklistScreen() {
 
         {/* Status Selector */}
         <View className="mb-4">
-          <Text className="mb-2 text-sm font-medium text-slate-700">
+          <Text className="mb-2 text-sm font-medium text-foreground">
             Status
           </Text>
           <View className="flex-row gap-2">
@@ -489,7 +489,7 @@ export default function ChecklistScreen() {
               >
                 <Text
                   className={`text-xs font-semibold ${
-                    currentStatus === opt.value ? "text-white" : "text-slate-600"
+                    currentStatus === opt.value ? "" : "text-muted-foreground"
                   }`}
                 >
                   {opt.label}
@@ -502,7 +502,7 @@ export default function ChecklistScreen() {
         {/* Severity Selector (only for fail/needs_attention) */}
         {showSeverity ? (
           <View className="mb-4">
-            <Text className="mb-2 text-sm font-medium text-slate-700">
+            <Text className="mb-2 text-sm font-medium text-foreground">
               Severity
             </Text>
             <View className="flex-row gap-2">
@@ -516,7 +516,7 @@ export default function ChecklistScreen() {
                 >
                   <Text
                     className={`text-xs font-semibold ${
-                      currentSeverity === opt.value ? "text-white" : "text-slate-600"
+                      currentSeverity === opt.value ? "" : "text-muted-foreground"
                     }`}
                   >
                     {opt.label}
@@ -529,12 +529,13 @@ export default function ChecklistScreen() {
 
         {/* Notes */}
         <View className="mb-4">
-          <Text className="mb-2 text-sm font-medium text-slate-700">
+          <Text className="mb-2 text-sm font-medium text-foreground">
             Notes
           </Text>
           <TextInput
-            className="min-h-[80px] rounded-lg border border-slate-300 bg-white px-3 py-3 text-base text-slate-900"
+            className="min-h-[80px] rounded-lg border border-border bg-card px-3 py-3 text-base text-foreground"
             placeholder="Add notes..."
+            placeholderTextColor="oklch(0.52 0.015 55)"
             multiline
             textAlignVertical="top"
             value={notesInput}
@@ -545,7 +546,7 @@ export default function ChecklistScreen() {
 
         {/* Photos */}
         <View className="mb-4">
-          <Text className="mb-2 text-sm font-medium text-slate-700">
+          <Text className="mb-2 text-sm font-medium text-foreground">
             Photos
           </Text>
 
@@ -567,10 +568,10 @@ export default function ChecklistScreen() {
           ) : null}
 
           <Pressable
-            className="items-center rounded-lg border border-dashed border-slate-300 bg-white px-4 py-3 active:bg-slate-50"
+            className="items-center rounded-lg border border-dashed border-border bg-card px-4 py-3 active:bg-accent"
             onPress={handleTakePhoto}
           >
-            <Text className="text-sm font-medium text-teal-700">
+            <Text className="text-sm font-medium text-primary">
               Take Photo
             </Text>
           </Pressable>
@@ -578,23 +579,23 @@ export default function ChecklistScreen() {
 
         {saving ? (
           <View className="items-center py-2">
-            <ActivityIndicator size="small" color="#0f766e" />
+            <ActivityIndicator size="small" color="oklch(0.52 0.14 45)" />
           </View>
         ) : null}
       </ScrollView>
 
       {/* Bottom Navigation */}
-      <View className="absolute bottom-0 left-0 right-0 flex-row border-t border-slate-200 bg-white px-4 pb-8 pt-3">
+      <View className="absolute bottom-0 left-0 right-0 flex-row border-t border-border bg-card px-4 pb-8 pt-3">
         <Pressable
           className={`mr-2 flex-1 items-center rounded-lg px-4 py-3 ${
-            currentIndex === 0 ? "bg-slate-100" : "bg-slate-200 active:bg-slate-300"
+            currentIndex === 0 ? "bg-muted" : "bg-secondary active:bg-secondary/80"
           }`}
           onPress={handlePrevious}
           disabled={currentIndex === 0}
         >
           <Text
             className={`text-sm font-semibold ${
-              currentIndex === 0 ? "text-slate-400" : "text-slate-700"
+              currentIndex === 0 ? "text-muted-foreground" : "text-secondary-foreground"
             }`}
           >
             Previous
@@ -602,10 +603,10 @@ export default function ChecklistScreen() {
         </Pressable>
 
         <Pressable
-          className="ml-2 flex-1 items-center rounded-lg bg-teal-700 px-4 py-3 active:bg-teal-800"
+          className="ml-2 flex-1 items-center rounded-lg bg-primary px-4 py-3 active:bg-primary/90"
           onPress={isLast ? handleFinish : handleNext}
         >
-          <Text className="text-sm font-semibold text-white">
+          <Text className="text-sm font-semibold text-primary-foreground">
             {isLast ? "Finish" : "Next"}
           </Text>
         </Pressable>
