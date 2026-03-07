@@ -56,12 +56,28 @@ export default function InspectionOverviewScreen() {
     [id ?? ""],
   );
 
+  const { data: reportRows } = useQuery(
+    "SELECT * FROM reports WHERE inspection_id = ?",
+    [id ?? ""],
+  );
+
+  const { data: reportRequests } = useQuery(
+    "SELECT * FROM ai_requests WHERE inspection_id = ? AND request_type = 'report'",
+    [id ?? ""],
+  );
+
   const inspection = inspections?.[0];
   const checklistItems = parseChecklistItems(inspection?.checklist_items ?? null);
   const totalItems = checklistItems.length;
   const completed = findingsCount?.[0]?.count ?? 0;
   const progressPercent = totalItems > 0 ? Math.round((completed / totalItems) * 100) : 0;
   const allDone = totalItems > 0 && completed >= totalItems;
+
+  const report = reportRows?.[0];
+  const reportRequest = reportRequests?.[0];
+  const reportPending =
+    reportRequest &&
+    (reportRequest.status === "pending" || reportRequest.status === "processing");
 
   async function handleCompleteInspection() {
     if (!id) return;
@@ -70,8 +86,96 @@ export default function InspectionOverviewScreen() {
         `UPDATE inspections SET status = 'completed', completed_at = datetime('now'), updated_at = datetime('now') WHERE id = ?`,
         [id],
       );
+
+      // Gather all findings for the inspection to build report input
+      const allFindings = await db.getAll<{
+        checklist_item_id: string;
+        status: string;
+        severity: string | null;
+        notes: string | null;
+      }>(
+        "SELECT checklist_item_id, status, severity, notes FROM findings WHERE inspection_id = ?",
+        [id],
+      );
+
+      // Build input data for AI report generation
+      const inputData = JSON.stringify({
+        property_address: inspection?.property_address,
+        property_type: inspection?.property_type || "Unknown",
+        template_name: inspection?.template_name || "Inspection",
+        findings: allFindings.map((f) => {
+          const item = checklistItems.find(
+            (ci: any) => ci.id === f.checklist_item_id,
+          );
+          return {
+            item_label: (item as any)?.label || f.checklist_item_id,
+            status: f.status,
+            severity: f.severity,
+            notes: f.notes,
+          };
+        }),
+      });
+
+      // Queue AI report generation request
+      await db.execute(
+        `INSERT INTO ai_requests (id, inspection_id, finding_id, request_type, status, input_data, created_at, updated_at)
+         VALUES (?, ?, NULL, 'report', 'pending', ?, datetime('now'), datetime('now'))`,
+        [crypto.randomUUID(), id, inputData],
+      );
     } catch (error) {
       console.error("Failed to complete inspection:", error);
+    }
+  }
+
+  async function handleRetryReport() {
+    if (!reportRequest?.id) return;
+    try {
+      await db.execute(
+        `UPDATE ai_requests SET status = 'pending', error = NULL, updated_at = datetime('now') WHERE id = ?`,
+        [reportRequest.id],
+      );
+    } catch (error) {
+      console.error("Failed to retry report:", error);
+    }
+  }
+
+  async function handleManualQueueReport() {
+    if (!id || !inspection) return;
+    try {
+      const allFindings = await db.getAll<{
+        checklist_item_id: string;
+        status: string;
+        severity: string | null;
+        notes: string | null;
+      }>(
+        "SELECT checklist_item_id, status, severity, notes FROM findings WHERE inspection_id = ?",
+        [id],
+      );
+
+      const inputData = JSON.stringify({
+        property_address: inspection.property_address,
+        property_type: inspection.property_type || "Unknown",
+        template_name: inspection.template_name || "Inspection",
+        findings: allFindings.map((f) => {
+          const item = checklistItems.find(
+            (ci: any) => ci.id === f.checklist_item_id,
+          );
+          return {
+            item_label: (item as any)?.label || f.checklist_item_id,
+            status: f.status,
+            severity: f.severity,
+            notes: f.notes,
+          };
+        }),
+      });
+
+      await db.execute(
+        `INSERT INTO ai_requests (id, inspection_id, finding_id, request_type, status, input_data, created_at, updated_at)
+         VALUES (?, ?, NULL, 'report', 'pending', ?, datetime('now'), datetime('now'))`,
+        [crypto.randomUUID(), id, inputData],
+      );
+    } catch (error) {
+      console.error("Failed to queue report:", error);
     }
   }
 
@@ -102,14 +206,27 @@ export default function InspectionOverviewScreen() {
 
       {/* Header Card */}
       <View className="mx-4 mt-6 rounded-xl bg-white p-5 shadow-sm">
-        <Text className="text-xl font-bold text-slate-900">
-          {inspection.property_address}
-        </Text>
-        {inspection.template_name ? (
-          <Text className="mt-1 text-sm text-slate-500">
-            {inspection.template_name}
-          </Text>
-        ) : null}
+        <View className="flex-row items-start justify-between">
+          <View className="flex-1">
+            <Text className="text-xl font-bold text-slate-900">
+              {inspection.property_address}
+            </Text>
+            {inspection.template_name ? (
+              <Text className="mt-1 text-sm text-slate-500">
+                {inspection.template_name}
+              </Text>
+            ) : null}
+          </View>
+
+          {/* AI Report Ready Badge */}
+          {report && inspection.status === "completed" ? (
+            <View className="ml-2 rounded-full bg-green-100 px-2.5 py-1">
+              <Text className="text-xs font-semibold text-green-800">
+                AI Report Ready
+              </Text>
+            </View>
+          ) : null}
+        </View>
 
         <View className="mt-3 flex-row items-center">
           <View
@@ -184,6 +301,47 @@ export default function InspectionOverviewScreen() {
               Complete Inspection
             </Text>
           </Pressable>
+        ) : null}
+
+        {/* Report Buttons - shown when inspection is completed */}
+        {inspection.status === "completed" ? (
+          <>
+            {report ? (
+              <Pressable
+                className="mt-3 rounded-lg bg-teal-600 px-4 py-3.5 active:bg-teal-700"
+                onPress={() => router.push(`/inspections/${id}/report`)}
+              >
+                <Text className="text-center text-base font-semibold text-white">
+                  View Report
+                </Text>
+              </Pressable>
+            ) : reportPending ? (
+              <View className="mt-3 flex-row items-center justify-center rounded-lg bg-slate-200 px-4 py-3.5">
+                <ActivityIndicator size="small" color="#64748b" />
+                <Text className="ml-2 text-base font-semibold text-slate-500">
+                  Generating Report...
+                </Text>
+              </View>
+            ) : reportRequest?.status === "failed" ? (
+              <Pressable
+                className="mt-3 rounded-lg bg-red-100 px-4 py-3.5 active:bg-red-200"
+                onPress={handleRetryReport}
+              >
+                <Text className="text-center text-base font-semibold text-red-700">
+                  Report Failed - Retry
+                </Text>
+              </Pressable>
+            ) : !reportRequest ? (
+              <Pressable
+                className="mt-3 rounded-lg bg-teal-100 px-4 py-3.5 active:bg-teal-200"
+                onPress={handleManualQueueReport}
+              >
+                <Text className="text-center text-base font-semibold text-teal-700">
+                  Generate AI Report
+                </Text>
+              </Pressable>
+            ) : null}
+          </>
         ) : null}
       </View>
     </ScrollView>
