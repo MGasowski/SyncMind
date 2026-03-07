@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@powersync/react";
 
 import SyncStatusBadge from "~/components/SyncStatusBadge";
@@ -237,17 +237,13 @@ function DashboardPage() {
                       {formatDate(row.completed_at)}
                     </td>
                     <td className="whitespace-nowrap px-4 py-3 text-sm">
-                      <button
-                        onClick={() =>
-                          void navigate({
-                            // Route will be created in Plan 02
-                            to: `/inspections/${row.id}` as string,
-                          })
-                        }
-                        className="font-medium text-teal-700 hover:text-teal-900 hover:underline"
+                      <Link
+                        to="/inspections/$inspectionId"
+                        params={{ inspectionId: row.id }}
+                        className="text-sm font-medium text-teal-700 hover:text-teal-900 hover:underline"
                       >
                         View
-                      </button>
+                      </Link>
                     </td>
                   </tr>
                 ))}
