@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ActivityIndicator,
   Alert,
@@ -14,6 +14,7 @@ import { usePowerSync, useQuery } from "@powersync/react-native";
 import * as ImagePicker from "expo-image-picker";
 import * as FileSystem from "expo-file-system";
 
+import { AISuggestionSheet } from "../../../../components/AISuggestionSheet";
 import { supabase } from "../../../../utils/supabase";
 
 interface ChecklistItem {
@@ -67,6 +68,7 @@ export default function ChecklistScreen() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [notesInput, setNotesInput] = useState("");
   const [saving, setSaving] = useState(false);
+  const [showAiSheet, setShowAiSheet] = useState(false);
 
   // Load inspection + template
   const { data: inspections, isLoading: inspectionLoading } = useQuery(
@@ -89,6 +91,12 @@ export default function ChecklistScreen() {
     [inspectionId ?? ""],
   );
 
+  // Load AI requests for this inspection
+  const { data: aiRequests } = useQuery(
+    "SELECT * FROM ai_requests WHERE inspection_id = ? AND request_type = 'suggestion'",
+    [inspectionId ?? ""],
+  );
+
   const inspection = inspections?.[0];
   const checklistItems = useMemo(
     () => parseChecklistItems(inspection?.checklist_items ?? null),
@@ -108,6 +116,40 @@ export default function ChecklistScreen() {
     () => (currentFinding ? photos?.filter((p: any) => p.finding_id === currentFinding.id) : []) ?? [],
     [photos, currentFinding?.id],
   );
+
+  // AI state for current item
+  const currentAiRequest = useMemo(
+    () => aiRequests?.find((r: any) => r.finding_id === currentFinding?.id),
+    [aiRequests, currentFinding?.id],
+  );
+  const aiSuggestion = useMemo(() => {
+    if (!currentAiRequest || currentAiRequest.status !== "completed" || !currentAiRequest.result) return null;
+    try {
+      return JSON.parse(currentAiRequest.result as string);
+    } catch {
+      return null;
+    }
+  }, [currentAiRequest]);
+  const aiPending = currentAiRequest?.status === "pending" || currentAiRequest?.status === "processing";
+
+  // Count AI requests across all items for badge
+  const aiRequestCount = aiRequests?.length ?? 0;
+
+  // Auto-show AI sheet when suggestion arrives
+  const prevSuggestionRef = useRef<unknown>(null);
+  useEffect(() => {
+    if (aiSuggestion && prevSuggestionRef.current === null) {
+      setShowAiSheet(true);
+    }
+    prevSuggestionRef.current = aiSuggestion;
+  }, [aiSuggestion]);
+
+  // Show pending state
+  useEffect(() => {
+    if (aiPending && !aiSuggestion) {
+      setShowAiSheet(true);
+    }
+  }, [aiPending, aiSuggestion]);
 
   // Sync notes input when navigating between items
   const syncNotesForItem = useCallback(
@@ -163,13 +205,66 @@ export default function ChecklistScreen() {
     }
   }
 
-  // Handle status selection
+  // Queue or update AI suggestion request
+  async function queueOrUpdateAiRequest(
+    findingId: string,
+    overrides?: { status?: string; notes?: string | null },
+  ) {
+    if (!inspectionId || !currentItem) return;
+    const photoDescriptions = (currentPhotos ?? []).map(
+      (p: any) => p.caption || p.storage_path,
+    );
+    const inputData = JSON.stringify({
+      item_label: currentItem.label,
+      item_description: currentItem.description,
+      item_category: currentItem.category,
+      status: overrides?.status ?? currentFinding?.status ?? "",
+      severity: currentFinding?.severity ?? null,
+      notes:
+        overrides?.notes !== undefined
+          ? overrides.notes
+          : (currentFinding?.notes ?? null),
+      photo_descriptions: photoDescriptions,
+    });
+
+    // Check for existing request
+    const existingReq = await db.getOptional<{ id: string; status: string }>(
+      "SELECT id, status FROM ai_requests WHERE finding_id = ? AND request_type = 'suggestion'",
+      [findingId],
+    );
+
+    if (existingReq) {
+      // Re-queue: update input_data and reset status to pending
+      await db.execute(
+        `UPDATE ai_requests SET input_data = ?, status = 'pending', result = NULL, error = NULL, updated_at = datetime('now') WHERE id = ?`,
+        [inputData, existingReq.id],
+      );
+    } else {
+      await db.execute(
+        `INSERT INTO ai_requests (id, inspection_id, finding_id, request_type, status, input_data, created_at, updated_at)
+         VALUES (?, ?, ?, 'suggestion', 'pending', ?, datetime('now'), datetime('now'))`,
+        [crypto.randomUUID(), inspectionId, findingId, inputData],
+      );
+    }
+    setShowAiSheet(true);
+  }
+
+  // Handle status selection -- queue AI request after upsert
   async function handleStatusSelect(status: FindingStatus) {
     if (!currentItem) return;
     // If switching away from fail/needs_attention, clear severity
     const severityUpdate =
       status === "pass" || status === "na" ? { severity: null } : {};
     await upsertFinding(currentItem.id, { status, ...severityUpdate });
+
+    // Queue AI suggestion request
+    const findingRow = await db.getOptional<{ id: string }>(
+      "SELECT id FROM findings WHERE inspection_id = ? AND checklist_item_id = ?",
+      [inspectionId, currentItem.id],
+    );
+    if (findingRow) {
+      await queueOrUpdateAiRequest(findingRow.id, { status });
+    }
   }
 
   // Handle severity selection
@@ -178,10 +273,31 @@ export default function ChecklistScreen() {
     await upsertFinding(currentItem.id, { severity });
   }
 
-  // Handle notes save on blur
+  // Handle notes save on blur -- re-queue AI request with updated notes (AI-02)
   async function handleNotesSave() {
     if (!currentItem) return;
     await upsertFinding(currentItem.id, { notes: notesInput });
+
+    // Re-queue AI request with updated notes so AI can flag potential issues
+    if (currentFinding?.id) {
+      await queueOrUpdateAiRequest(currentFinding.id, { notes: notesInput });
+    }
+  }
+
+  // Handle accepting AI suggestion
+  async function handleAcceptSuggestion(suggestion: {
+    status: string;
+    severity: string | null;
+    notes: string;
+  }) {
+    if (!currentItem) return;
+    await upsertFinding(currentItem.id, {
+      status: suggestion.status,
+      severity: suggestion.severity,
+      notes: suggestion.notes,
+    });
+    setNotesInput(suggestion.notes);
+    setShowAiSheet(false);
   }
 
   // Handle photo capture
@@ -267,6 +383,7 @@ export default function ChecklistScreen() {
       const newIndex = currentIndex - 1;
       setCurrentIndex(newIndex);
       syncNotesForItem(newIndex);
+      setShowAiSheet(false);
     }
   }
 
@@ -275,6 +392,7 @@ export default function ChecklistScreen() {
       const newIndex = currentIndex + 1;
       setCurrentIndex(newIndex);
       syncNotesForItem(newIndex);
+      setShowAiSheet(false);
     }
   }
 
@@ -314,9 +432,18 @@ export default function ChecklistScreen() {
 
       {/* Top Progress */}
       <View className="bg-white px-4 pb-3 pt-4 shadow-sm">
-        <Text className="text-sm font-medium text-slate-500">
-          Item {currentIndex + 1} of {totalItems}
-        </Text>
+        <View className="flex-row items-center justify-between">
+          <Text className="text-sm font-medium text-slate-500">
+            Item {currentIndex + 1} of {totalItems}
+          </Text>
+          {aiRequestCount > 0 ? (
+            <View className="flex-row items-center rounded-full bg-teal-50 px-2 py-0.5">
+              <Text className="text-xs font-medium text-teal-700">
+                AI {aiPending ? "analyzing..." : aiSuggestion ? "ready" : ""}
+              </Text>
+            </View>
+          ) : null}
+        </View>
         <View className="mt-2 h-2 overflow-hidden rounded-full bg-slate-200">
           <View
             className="h-2 rounded-full bg-teal-700"
@@ -482,6 +609,15 @@ export default function ChecklistScreen() {
           </Text>
         </Pressable>
       </View>
+
+      {/* AI Suggestion Sheet */}
+      <AISuggestionSheet
+        visible={showAiSheet}
+        suggestion={aiSuggestion}
+        isPending={aiPending}
+        onAccept={handleAcceptSuggestion}
+        onDismiss={() => setShowAiSheet(false)}
+      />
     </View>
   );
 }
