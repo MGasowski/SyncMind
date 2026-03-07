@@ -15,5 +15,9 @@
   "devDependencies": {
     "@syncmind/tsconfig": "workspace:*",
     "typescript": "catalog:"
+  },
+  "dependencies": {
+    "@ai-sdk/openai": "^3.0.41",
+    "@mastra/core": "catalog:"
   }
 }

@@ -1,1 +1,6 @@
-export { inspectionAgentConfig } from "./agent.js";
+export {
+  inspectionAgentConfig,
+  inspectionAgent,
+  buildSuggestionPrompt,
+  buildReportPrompt,
+} from "./agent.js";
