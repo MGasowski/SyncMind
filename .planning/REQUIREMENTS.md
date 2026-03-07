@@ -47,7 +47,7 @@ Requirements for hackathon submission. Each maps to roadmap phases.
 - [x] **DASH-01**: User can view all inspections across team members
 - [x] **DASH-02**: Dashboard updates in real-time as field workers sync
 - [x] **DASH-03**: User can filter inspections by status, assignee, and date
-- [ ] **DASH-04**: User can view a completed inspection's report
+- [x] **DASH-04**: User can view a completed inspection's report
 
 ## v2 Requirements
 
@@ -106,7 +106,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DASH-01 | Phase 6 | Complete |
 | DASH-02 | Phase 6 | Complete |
 | DASH-03 | Phase 6 | Complete |
-| DASH-04 | Phase 6 | Pending |
+| DASH-04 | Phase 6 | Complete |
 
 **Coverage:**
 - v1 requirements: 24 total
