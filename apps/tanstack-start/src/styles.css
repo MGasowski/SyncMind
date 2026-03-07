@@ -1,5 +1,7 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
 @import "tailwindcss";
-@import "@syncmind/tailwind-config/theme";
+@import "@fieldpulse/tailwind-config/theme";
 
 @custom-variant dark (&:where(.dark, .dark *));
 @custom-variant light (&:where(.light, .light *));
@@ -18,8 +20,8 @@
 
 @layer base {
   :root {
-    --font-geist-sans: "Geist Variable";
-    --font-geist-mono: "Geist Mono Variable";
+    --font-display: "DM Sans", system-ui, sans-serif;
+    --font-code: "JetBrains Mono", ui-monospace, monospace;
   }
   * {
     @apply border-border;
