@@ -8,22 +8,30 @@ export default function SyncStatusBadge() {
   const status = useStatus();
 
   let label: string;
-  let dotClass: string;
+  let badgeClass: string;
 
   if (status.connected && status.hasSynced) {
     label = "Synced";
-    dotClass = "bg-green-500";
+    badgeClass = "bg-success/10 text-success";
   } else if (status.connected || status.connecting) {
     label = "Syncing";
-    dotClass = "bg-yellow-500 animate-pulse";
+    badgeClass = "bg-info/10 text-info animate-pulse";
   } else {
     label = "Offline";
-    dotClass = "bg-gray-400";
+    badgeClass = "bg-warning/10 text-warning";
   }
 
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-xs font-medium text-white">
-      <span className={`inline-block h-2 w-2 rounded-full ${dotClass}`} />
+    <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${badgeClass}`}>
+      <span
+        className={`inline-block h-2 w-2 rounded-full ${
+          status.connected && status.hasSynced
+            ? "bg-success"
+            : status.connected || status.connecting
+              ? "bg-info animate-pulse"
+              : "bg-warning"
+        }`}
+      />
       {label}
     </span>
   );
