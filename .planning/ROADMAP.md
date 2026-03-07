@@ -1,8 +1,9 @@
 # Roadmap: SyncMind
 
-## Overview
+## Milestones
 
-SyncMind delivers an offline-capable AI copilot for building inspectors as a monorepo with two apps: a React Native (Expo) mobile app for field inspectors and a TanStack Start web dashboard for office staff. Both share a common data layer (PowerSync schema, types, Mastra agent config) and sync to the same Supabase backend via PowerSync Sync Streams. We build in 6 phases over a 2-week hackathon: monorepo foundation, shared auth, shared sync infrastructure, mobile inspection workflow, AI copilot, and web team dashboard.
+- v1.0 MVP - Phases 1-6 (shipped 2026-03-07)
+- v1.1 UI Design & Brand - Phases 7-11 (in progress)
 
 ## Phases
 
@@ -12,14 +13,15 @@ SyncMind delivers an offline-capable AI copilot for building inspectors as a mon
 
 Decimal phases appear between their surrounding integers in numeric order.
 
+<details>
+<summary>v1.0 MVP (Phases 1-6) - SHIPPED 2026-03-07</summary>
+
 - [x] **Phase 1: Foundation** - Clean monorepo with @syncmind packages, inspection schema, and both apps running (completed 2026-03-06)
 - [x] **Phase 2: Authentication** - Users can create accounts and manage sessions in both mobile and web apps via shared Supabase Auth (completed 2026-03-06)
 - [x] **Phase 3: Sync Infrastructure** - Offline-first data layer with PowerSync Sync Streams working across both apps with shared schema and conflict resolution (completed 2026-03-06)
 - [x] **Phase 4: Inspection Workflow** - Mobile app: inspectors walk through template-driven checklists capturing findings and photos offline (completed 2026-03-06)
 - [x] **Phase 5: AI Copilot** - AI assists inspectors with suggestions, issue flagging, and report generation (primarily mobile, shared agent config) (completed 2026-03-07)
-- [ ] **Phase 6: Team Dashboard** - Web app: office staff monitor all inspections in real-time with filtering and report viewing
-
-## Phase Details
+- [x] **Phase 6: Team Dashboard** - Web app: office staff monitor all inspections in real-time with filtering and report viewing (completed 2026-03-07)
 
 ### Phase 1: Foundation
 **Goal**: A clean @syncmind monorepo with two running app shells (React Native mobile + TanStack Start web), four shared packages (schema, types, ai, auth), and full inspection domain schema
@@ -33,11 +35,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   5. Inspection database schema defined in Drizzle and PowerSync formats
   6. Mastra agent configuration initialized with inspection copilot system prompt
   7. No @acme/ boilerplate or tRPC references remain
-**Plans**: 2 plans
-
-Plans:
-- [ ] 01-01-PLAN.md -- Delete boilerplate, rename @acme to @syncmind, create package skeletons
-- [ ] 01-02-PLAN.md -- Fill packages with inspection domain content, replace app screens, verify builds
+**Plans**: 2/2 complete
 
 ### Phase 2: Authentication
 **Goal**: Users can securely access their accounts via email/password in both the mobile app and web dashboard using shared Supabase Auth
@@ -48,11 +46,7 @@ Plans:
   2. User can log in on the mobile app and remain logged in when closing and reopening the app
   3. User can log in on the web dashboard and remain logged in across browser sessions
   4. User can log out from any screen (mobile) or page (web) and is redirected to the login screen
-**Plans**: 2 plans
-
-Plans:
-- [ ] 02-01-PLAN.md -- Supabase clients for both apps, mobile auth helpers, mobile login/signup screen with protected routing
-- [ ] 02-02-PLAN.md -- Web auth helpers, web login/signup page, web route protection, logout buttons on both apps
+**Plans**: 2/2 complete
 
 ### Phase 3: Sync Infrastructure
 **Goal**: All app data persists locally (SQLite on mobile, IndexedDB/OPFS on web), syncs bidirectionally via PowerSync Sync Streams using a shared schema, and handles offline/reconnect gracefully on both platforms
@@ -65,11 +59,7 @@ Plans:
   4. Both apps display current sync status (synced, syncing, or offline) accurately
   5. Changes made offline queue up and reconcile automatically on reconnect without user action
   6. When two users edit the same record, conflicts resolve without errors or data loss
-**Plans**: 2 plans
-
-Plans:
-- [ ] 03-01-PLAN.md -- Install PowerSync SDK, replace schema stubs with real types, create mobile PowerSync database + Supabase connector
-- [ ] 03-02-PLAN.md -- Wire PowerSync into web dashboard, add sync status badges to both apps
+**Plans**: 2/2 complete
 
 ### Phase 4: Inspection Workflow
 **Goal**: On the mobile app, inspectors can select a template, walk through a guided checklist, and capture detailed findings including photos -- all working offline
@@ -81,11 +71,7 @@ Plans:
   3. User walks through checklist items one by one, marking each as pass/fail/needs-attention/N/A
   4. User can add text notes and attach photos (via device camera) to any checklist item
   5. User can set severity (low/medium/high/critical) on flagged items and see overall progress (completed vs total)
-**Plans**: 2 plans
-
-Plans:
-- [ ] 04-01-PLAN.md -- Install deps, configure camera, seed templates, build template list and new inspection screens
-- [ ] 04-02-PLAN.md -- Build checklist walkthrough with findings capture, severity, notes, photos, and progress
+**Plans**: 2/2 complete
 
 ### Phase 5: AI Copilot
 **Goal**: AI actively assists inspectors by suggesting findings, flagging issues, and generating complete inspection reports via shared Mastra agent config
@@ -96,12 +82,7 @@ Plans:
   2. When the inspector types notes, AI flags potential issues they might have missed
   3. After completing an inspection, user can generate a full AI-written report summarizing all findings
   4. The generated report includes actionable recommendations based on the inspection results
-**Plans**: 3 plans
-
-Plans:
-- [ ] 05-01-PLAN.md -- Add ai_requests queue table to schemas, install Mastra with Agent instance, create Supabase Edge Function for AI processing
-- [ ] 05-02-PLAN.md -- Wire AI suggestion trigger into checklist walkthrough with bottom sheet overlay and one-tap accept
-- [ ] 05-03-PLAN.md -- Wire report generation to Complete Inspection action, build report viewing screen with summary, findings, and recommendations
+**Plans**: 3/3 complete
 
 ### Phase 6: Team Dashboard
 **Goal**: On the web dashboard, office staff and managers can view, filter, and review all team inspections updating in real-time
@@ -112,22 +93,96 @@ Plans:
   2. Dashboard updates live as field workers sync new data from mobile -- no manual refresh needed
   3. User can filter the inspection list by status, assignee, and date
   4. User can open any completed inspection and view its full AI-generated report
-**Plans**: 2 plans
+**Plans**: 2/2 complete
+
+</details>
+
+### v1.1 UI Design & Brand (In Progress)
+
+**Milestone Goal:** Full visual redesign and brand voice overhaul across both apps -- fireworks-level polish with SyncMind personality.
+
+- [ ] **Phase 7: Design System** - Unified color palette, typography, spacing system, and dark mode across both mobile and web apps
+- [ ] **Phase 8: Motion & Interaction** - Smooth animated transitions and polished micro-interactions on all interactive elements
+- [ ] **Phase 9: Mobile Bottom Sheet** - Gesture-driven bottom sheet replacing Animated View for AI suggestions on mobile
+- [ ] **Phase 10: Web Side Sheet** - Animated side sheet panels for filters and inspection detail on the web dashboard
+- [ ] **Phase 11: Brand Voice** - SyncMind personality rewrite of all UI copy across both apps
+
+## Phase Details
+
+### Phase 7: Design System
+**Goal**: Every screen in both apps uses a unified, polished visual language with consistent colors, typography, spacing, and support for light/dark themes
+**Depends on**: Phase 6 (builds on existing screens)
+**Requirements**: VIS-01, VIS-02, VIS-05
+**Success Criteria** (what must be TRUE):
+  1. User sees the same color palette applied consistently across all screens on both mobile and web apps
+  2. User sees consistent typography (font family, sizes, weights) throughout both apps with clear visual hierarchy
+  3. User sees uniform spacing and layout patterns -- cards, lists, forms, and headers all follow the same rhythm
+  4. User can switch between light and dark mode on both apps, with all screens rendering correctly in both themes
+**Plans**: 3 plans
 
 Plans:
-- [ ] 06-01-PLAN.md -- Inspection list table with reactive PowerSync queries, status/assignee/date filters, real-time sync updates
-- [ ] 06-02-PLAN.md -- Inspection detail route with AI-generated report viewing (executive summary, findings, recommendations)
+- [ ] 07-01-PLAN.md -- Design tokens, distinctive palette, typography, and theme toggle utilities
+- [ ] 07-02-PLAN.md -- Reskin all mobile (Expo) screens with design tokens
+- [ ] 07-03-PLAN.md -- Reskin all web (TanStack Start) pages with design tokens + visual checkpoint
+
+### Phase 8: Motion & Interaction
+**Goal**: Both apps feel alive and responsive through smooth screen transitions and satisfying micro-interactions on every tappable/clickable element
+**Depends on**: Phase 7 (design tokens must exist first)
+**Requirements**: VIS-03, VIS-04
+**Success Criteria** (what must be TRUE):
+  1. User experiences smooth animated transitions when navigating between screens (no hard cuts or jarring jumps)
+  2. User sees polished feedback on buttons (press states, loading indicators) that feel responsive
+  3. User sees cards and list items animate in with subtle entrance effects rather than popping into place
+  4. Interactive elements (toggles, checkboxes, severity selectors) have satisfying state-change animations
+**Plans**: TBD
+
+### Phase 9: Mobile Bottom Sheet
+**Goal**: AI suggestions on mobile appear in a proper gesture-driven bottom sheet with spring physics, replacing the current simple Animated View
+**Depends on**: Phase 8 (motion patterns established)
+**Requirements**: SHEET-01, SHEET-02
+**Success Criteria** (what must be TRUE):
+  1. When AI suggestions arrive during an inspection, they appear in a bottom sheet that slides up with spring animation
+  2. User can swipe the bottom sheet downward to dismiss it smoothly
+  3. Bottom sheet respects the design system colors and typography from Phase 7
+**Plans**: TBD
+
+### Phase 10: Web Side Sheet
+**Goal**: Web dashboard uses animated side sheet panels for filters and inspection detail, replacing full-page navigation or modals
+**Depends on**: Phase 8 (motion patterns established)
+**Requirements**: SIDE-01, SIDE-02, SIDE-03
+**Success Criteria** (what must be TRUE):
+  1. User can open the filters panel as a side sheet that slides in from the edge of the screen
+  2. User can click any inspection to view its detail in a side sheet panel without leaving the list view
+  3. Side sheets slide in and out with smooth animations on open and close
+  4. Side sheets respect the design system colors, typography, and spacing from Phase 7
+**Plans**: TBD
+
+### Phase 11: Brand Voice
+**Goal**: Every piece of UI copy across both apps speaks with the SyncMind personality -- friendly-professional, consistent, and branded
+**Depends on**: Phase 9, Phase 10 (all UI must be final before copy rewrite)
+**Requirements**: BRAND-01, BRAND-02, BRAND-03
+**Success Criteria** (what must be TRUE):
+  1. User sees "SyncMind" branding throughout both apps instead of generic "AI" references
+  2. All UI copy (labels, messages, empty states, errors) reads with a consistent friendly-professional tone
+  3. Feature names use SyncMind branding (e.g., "SyncMind Summary" instead of "AI Analysis", "SyncMind Suggestions" instead of "AI Suggestions")
+**Plans**: TBD
 
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
+Phases execute in numeric order: 7 -> 8 -> 9 -> 10 -> 11
+(Phases 9 and 10 can execute in parallel after Phase 8)
 
-| Phase | Plans Complete | Status | Completed |
-|-------|----------------|--------|-----------|
-| 1. Foundation | 2/2 | Complete   | 2026-03-06 |
-| 2. Authentication | 2/2 | Complete   | 2026-03-06 |
-| 3. Sync Infrastructure | 2/2 | Complete   | 2026-03-06 |
-| 4. Inspection Workflow | 2/2 | Complete   | 2026-03-06 |
-| 5. AI Copilot | 3/3 | Complete   | 2026-03-07 |
-| 6. Team Dashboard | 0/2 | Not started | - |
+| Phase | Milestone | Plans Complete | Status | Completed |
+|-------|-----------|----------------|--------|-----------|
+| 1. Foundation | v1.0 | 2/2 | Complete | 2026-03-06 |
+| 2. Authentication | v1.0 | 2/2 | Complete | 2026-03-06 |
+| 3. Sync Infrastructure | v1.0 | 2/2 | Complete | 2026-03-06 |
+| 4. Inspection Workflow | v1.0 | 2/2 | Complete | 2026-03-06 |
+| 5. AI Copilot | v1.0 | 3/3 | Complete | 2026-03-07 |
+| 6. Team Dashboard | v1.0 | 2/2 | Complete | 2026-03-07 |
+| 7. Design System | v1.1 | 0/3 | In Progress | - |
+| 8. Motion & Interaction | v1.1 | 0/? | Not started | - |
+| 9. Mobile Bottom Sheet | v1.1 | 0/? | Not started | - |
+| 10. Web Side Sheet | v1.1 | 0/? | Not started | - |
+| 11. Brand Voice | v1.1 | 0/? | Not started | - |
