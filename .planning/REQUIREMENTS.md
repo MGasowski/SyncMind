@@ -29,10 +29,10 @@ Requirements for hackathon submission. Each maps to roadmap phases.
 
 ### AI Features
 
-- [ ] **AI-01**: AI suggests relevant findings and pre-fills common issues based on item type
-- [ ] **AI-02**: AI flags potential issues from notes entered by the inspector
-- [ ] **AI-03**: AI generates a complete inspection report summarizing all findings
-- [ ] **AI-04**: AI provides recommendations based on inspection results
+- [x] **AI-01**: AI suggests relevant findings and pre-fills common issues based on item type
+- [x] **AI-02**: AI flags potential issues from notes entered by the inspector
+- [x] **AI-03**: AI generates a complete inspection report summarizing all findings
+- [x] **AI-04**: AI provides recommendations based on inspection results
 
 ### Sync & Offline
 
@@ -94,10 +94,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | INSP-04 | Phase 4 | Complete |
 | INSP-05 | Phase 4 | Complete |
 | INSP-06 | Phase 4 | Complete |
-| AI-01 | Phase 5 | Pending |
-| AI-02 | Phase 5 | Pending |
-| AI-03 | Phase 5 | Pending |
-| AI-04 | Phase 5 | Pending |
+| AI-01 | Phase 5 | Complete |
+| AI-02 | Phase 5 | Complete |
+| AI-03 | Phase 5 | Complete |
+| AI-04 | Phase 5 | Complete |
 | SYNC-01 | Phase 3 | Complete |
 | SYNC-02 | Phase 3 | Complete |
 | SYNC-03 | Phase 3 | Complete |
